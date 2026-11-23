@@ -15,8 +15,6 @@ run_worker_first = [
   "/*.html",
   "/books",
   "/books/*",
-  "/articles",
-  "/articles/*",
   "/about",
   "/appalachian-horror",
   "/religious-trauma-books",

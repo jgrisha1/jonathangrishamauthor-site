@@ -22,7 +22,7 @@ jobs:
         # crashed npm with "Cannot read properties of null (reading 'edgesOut')".
         run: |
           npm install --prefix "$RUNNER_TEMP/html-validate" --no-audit --no-fund html-validate@11.21.1
-          "$RUNNER_TEMP/html-validate/node_modules/.bin/html-validate" "*.html" "books/*.html" "articles/*.html"
+          "$RUNNER_TEMP/html-validate/node_modules/.bin/html-validate" "*.html" "books/*.html"
           echo "HTML validation passed."
 
       - name: Validate catalog, links, forms, and structured data
