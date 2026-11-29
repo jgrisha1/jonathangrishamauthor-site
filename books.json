@@ -9,7 +9,7 @@
       "category": "fiction",
       "displayOrder": 7,
       "status": "out-of-print",
-      "signedCopyAvailable": true,
+      "signedCopyAvailable": false,
       "page": "books/angels.html",
       "visualTheme": { "type": "occultVeil", "intensity": "low", "accentColor": "#c8b4e0" }
     },
@@ -57,7 +57,7 @@
       "category": "fiction",
       "displayOrder": 6,
       "status": "out-of-print",
-      "signedCopyAvailable": true,
+      "signedCopyAvailable": false,
       "page": "books/my-baby.html",
       "visualTheme": { "type": "nurseryRot", "intensity": "medium", "accentColor": "#b98a8a" }
     },
@@ -69,7 +69,7 @@
       "category": "fiction",
       "displayOrder": 5,
       "status": "out-of-print",
-      "signedCopyAvailable": true,
+      "signedCopyAvailable": false,
       "page": "books/the-devil-finds-a-home.html",
       "visualTheme": { "type": "emberHollow", "intensity": "medium", "accentColor": "#e16e23" }
     },
@@ -122,6 +122,58 @@
       "signedCopyAvailable": true,
       "releaseDate": "2026-07-15",
       "visualTheme": { "type": "frostWindow", "intensity": "medium", "accentColor": "#3d6b42" }
+    },
+    {
+      "asin": "B0HG67ZMRW",
+      "slug": "dead-kids-dont-get-care-packages",
+      "title": "Dead Kids Don't Get Care Packages",
+      "genre": "Camp Horror",
+      "category": "fiction",
+      "displayOrder": 11,
+      "status": "available",
+      "signedCopyAvailable": true,
+      "page": "books/dead-kids-dont-get-care-packages.html",
+      "releaseDate": "2026-09-01",
+      "visualTheme": { "type": "boneProtrusion", "intensity": "low", "accentColor": "#1e7a62" }
+    },
+    {
+      "asin": "B0HHXKY7KH",
+      "slug": "bear-with-me",
+      "title": "Bear With Me",
+      "genre": "Extreme Horror / Dark Comedy",
+      "category": "fiction",
+      "displayOrder": 12,
+      "status": "available",
+      "signedCopyAvailable": true,
+      "page": "books/bear-with-me.html",
+      "releaseDate": "2026-10-01",
+      "visualTheme": { "type": "emberHollow", "intensity": "low", "accentColor": "#c4256a" }
+    },
+    {
+      "asin": "B0HRLRL134",
+      "slug": "rented-pretty",
+      "title": "Rented Pretty",
+      "genre": "Literary Fiction / LGBTQ+",
+      "category": "fiction",
+      "displayOrder": 13,
+      "status": "preorder",
+      "signedCopyAvailable": false,
+      "page": "books/rented-pretty.html",
+      "releaseDate": "2026-12-15",
+      "visualTheme": { "type": "boneProtrusion", "intensity": "low", "accentColor": "#7a4a8a" }
+    },
+    {
+      "asin": "B0HSK215QB",
+      "slug": "one-more-verse",
+      "title": "One More Verse",
+      "genre": "Non-Fiction / Theological Criticism",
+      "category": "nonfiction",
+      "displayOrder": 14,
+      "status": "available",
+      "signedCopyAvailable": false,
+      "page": "books/one-more-verse.html",
+      "releaseDate": "2026-11-21",
+      "visualTheme": { "type": "churchPaperTrauma", "intensity": "low", "accentColor": "#b41e19" }
     }
   ]
 }
