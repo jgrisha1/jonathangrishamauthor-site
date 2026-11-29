@@ -8,7 +8,7 @@
       "genre": "Occult Horror",
       "category": "fiction",
       "displayOrder": 7,
-      "status": "available",
+      "status": "out-of-print",
       "signedCopyAvailable": true,
       "page": "books/angels.html",
       "visualTheme": { "type": "occultVeil", "intensity": "low", "accentColor": "#c8b4e0" }
@@ -56,7 +56,7 @@
       "genre": "Extreme Horror",
       "category": "fiction",
       "displayOrder": 6,
-      "status": "available",
+      "status": "out-of-print",
       "signedCopyAvailable": true,
       "page": "books/my-baby.html",
       "visualTheme": { "type": "nurseryRot", "intensity": "medium", "accentColor": "#b98a8a" }
@@ -68,7 +68,7 @@
       "genre": "Southern Gothic Horror",
       "category": "fiction",
       "displayOrder": 5,
-      "status": "available",
+      "status": "out-of-print",
       "signedCopyAvailable": true,
       "page": "books/the-devil-finds-a-home.html",
       "visualTheme": { "type": "emberHollow", "intensity": "medium", "accentColor": "#e16e23" }

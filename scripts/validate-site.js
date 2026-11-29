@@ -117,7 +117,7 @@ for (const field of ['asin', 'slug', 'page', 'displayOrder']) {
 const today = new Date().toISOString().slice(0, 10);
 for (const book of books) {
   if (!['fiction', 'nonfiction'].includes(book.category)) fail(`books.json: invalid category for ${book.title}`);
-  if (!['available', 'preorder', 'forthcoming'].includes(book.status)) fail(`books.json: invalid status for ${book.title}`);
+  if (!['available', 'preorder', 'forthcoming', 'out-of-print'].includes(book.status)) fail(`books.json: invalid status for ${book.title}`);
   if (book.status === 'preorder' && book.releaseDate && book.releaseDate < today) fail(`books.json: expired preorder for ${book.title}`);
   if (!fs.existsSync(path.join(ROOT, book.page))) fail(`books.json: missing page ${book.page}`);
 }
