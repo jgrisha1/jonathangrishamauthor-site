@@ -315,7 +315,7 @@
       border-color: var(--blood);
       color: var(--text);
     }
-    .book-card[hidden] { display: none; }
+    .books-grid[hidden], .featured-section[hidden] { display: none; }
     .reading-order {
       margin-top: 4rem;
       padding-top: 2.5rem;
@@ -351,13 +351,14 @@
     .order-text em { color: var(--ash); font-style: italic; }
     .order-text a { color: var(--blood); text-decoration: underline; text-underline-offset: 3px; }
     .featured-section {
+      scroll-margin-top: 80px;
       margin-top: 4rem;
       padding-top: 2.5rem;
       border-top: 1px solid rgba(255,255,255,0.07);
     }
     .featured-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(180px, 42%), 1fr));
       gap: 2rem;
       margin-top: 2rem;
     }
@@ -367,6 +368,7 @@
       gap: 0.75rem;
     }
     .featured-card img {
+      height: auto;
       width: 100%;
       aspect-ratio: 2/3;
       object-fit: cover;
@@ -460,16 +462,17 @@
         <div class="filter-bar" role="group" aria-label="Filter by genre">
           <button class="filter-btn active" data-filter="all">All</button>
           <button class="filter-btn" data-filter="fiction">Fiction</button>
+          <button class="filter-btn" data-filter="anthologies">Anthologies</button>
           <button class="filter-btn" data-filter="nonfiction">Non-Fiction</button>
         </div>
 
-        <div class="books-grid">
+        <div class="books-grid" id="fiction">
 
           <!-- Fiction: newest to oldest -->
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-rented-pretty.jpg" alt="Rented Pretty cover" loading="lazy" />
+              <img src="cover-rented-pretty.jpg" alt="Rented Pretty cover" width="800" height="1288" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -493,7 +496,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-bear-with-me.jpg" alt="Bear With Me cover" loading="lazy" />
+              <img src="cover-bear-with-me.jpg" alt="Bear With Me cover" width="800" height="1194" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -518,7 +521,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-dead-kids.jpg" alt="Dead Kids Don't Get Care Packages cover" loading="lazy" />
+              <img src="cover-dead-kids.jpg" alt="Dead Kids Don't Get Care Packages cover" width="800" height="1201" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -543,7 +546,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-wardens-of-the-hollow.jpg" alt="Wardens of the Hollow cover" loading="lazy" />
+              <img src="cover-wardens-of-the-hollow.jpg" alt="Wardens of the Hollow cover" width="625" height="1000" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -567,7 +570,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-big-orange-monster.jpg" alt="The Big Orange Monster Fucked Up cover" loading="lazy" />
+              <img src="cover-big-orange-monster.jpg" alt="The Big Orange Monster Fucked Up cover" width="800" height="1234" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -592,7 +595,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-spur.jpg" alt="SPUR cover" loading="lazy" />
+              <img src="cover-spur.jpg" alt="SPUR cover" width="800" height="1236" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -617,7 +620,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-kept-warm.png" alt="Kept Warm for the Mountain cover" loading="lazy" />
+              <img src="cover-kept-warm.png" alt="Kept Warm for the Mountain cover" width="311" height="500" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -642,7 +645,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-my-baby.jpg" alt="My Baby cover" loading="lazy" />
+              <img src="cover-my-baby.jpg" alt="My Baby cover" width="700" height="1117" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -665,7 +668,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-devil.jpg" alt="The Devil Finds a Home cover" loading="lazy" />
+              <img src="cover-devil.jpg" alt="The Devil Finds a Home cover" width="800" height="1273" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -688,7 +691,7 @@
 
           <article class="book-card" data-genre="fiction">
             <div class="book-cover-wrap">
-              <img src="cover-angels.jpg" alt="Angels cover" loading="lazy" />
+              <img src="cover-angels.jpg" alt="Angels cover" width="800" height="1277" loading="lazy" />
             </div>
             <div class="book-card-top">
               <div>
@@ -709,104 +712,17 @@
             </div>
           </article>
 
-          <!-- Non-Fiction: newest to oldest -->
-
-          <article class="book-card" data-genre="nonfiction">
-            <div class="book-cover-wrap">
-              <img src="cover-one-more-verse.jpg" alt="One More Verse cover" loading="lazy" />
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Theological Criticism</div>
-                <h2 class="book-title">One More Verse</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <p class="book-desc">For generations of Independent Fundamental Baptists, the altar call was where faith became visible. Jonathan Grisham grew up under those invitations. He asks where they came from, what they were built to do, and whether Scripture requires them. Published November 21, 2026. 151 pages.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0HSK215QB/?tag=220500b-20" target="_blank" rel="noreferrer">Read $2.99</a>
-              <a class="btn btn-ghost" href="/books/one-more-verse">Full Details</a>
-            </div>
-          </article>
-
-          <article class="book-card" data-genre="nonfiction">
-            <div class="book-cover-wrap">
-              <img src="cover-christian-home-industry.jpg" alt="The Christian Home Industry cover" loading="lazy" />
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Theological Criticism</div>
-                <h2 class="book-title">The Christian Home Industry</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 2 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">What happens when the Christian home stops being shelter and becomes evidence? Examines the network of churches, schools, dress codes, authority structures, and ministry pipelines that taught families to perform holiness. Harmful Theological Books, Volume 2. 128 pages.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H6ZPKPJ3/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
-              <a class="btn btn-ghost" href="/books/the-christian-home-industry">Full Details</a>
-            </div>
-          </article>
-
-          <article class="book-card" data-genre="nonfiction">
-            <div class="book-cover-wrap">
-              <img src="cover-when-obedience-becomes-harm.jpg" alt="When Obedience Becomes Harm cover" loading="lazy" />
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Theological Criticism</div>
-                <h2 class="book-title">When Obedience Becomes Harm</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <p class="book-desc">An examination of the household theology behind Created to Be His Help Meet and To Train Up a Child. Not a rejection of Scripture. A critique of what happens when Scripture is used to protect authority more carefully than it protects wives and children. Published June 28, 2026.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H3VNGBCD/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
-              <a class="btn btn-ghost" href="/books/when-obedience-becomes-harm">Full Details</a>
-            </div>
-          </article>
-
-          <article class="book-card" data-genre="nonfiction">
-            <div class="book-cover-wrap">
-              <img src="cover-growing-up.jpg" alt="Growing Up Independent Baptist cover" loading="lazy" />
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Religious Trauma Memoir</div>
-                <h2 class="book-title">Growing Up Independent Baptist</h2>
-              </div>
-              <span class="availability-tag availability-tag--special">2nd Edition</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 2 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">This is the one that is not fiction. The IFB does not announce itself as a cult. It announces itself as the truth, and if you are raised inside it you have no frame of reference for the difference. Jonathan was expelled from Bible college when his sexuality was discovered.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/Growing-Up-Independent-Baptist-2nd-ebook/dp/B0CM4268ZJ/?&linkCode=ll2&tag=220500b-20&linkId=0e0775a86cd26c5849d7598aebe70369&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Read Now</a>
-              <a class="btn btn-ghost" href="/books/growing-up-independent-baptist">Full Details</a>
-              <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-            </div>
-          </article>
-
         </div>
 
         <!-- Featured in -->
-        <div class="featured-section">
+        <div class="featured-section" id="anthologies">
           <span class="label">Anthology Appearances</span>
           <hr class="bleeder" />
           <h2 class="h-section">Featured In</h2>
           <div class="featured-grid">
 
             <div class="featured-card">
-              <img src="cover-undead-appalachia.jpg" alt="Undead Appalachia cover" loading="lazy" />
+              <img src="cover-undead-appalachia.jpg" alt="Undead Appalachia cover" width="800" height="1273" loading="lazy" />
               <div class="featured-card-body">
                 <div class="featured-card-title">Undead Appalachia</div>
                 <div class="featured-card-meta">November 2026 &bull; Folk Horror</div>
@@ -816,7 +732,7 @@
             </div>
 
             <div class="featured-card">
-              <img src="cover-hoarded-memories.jpg" alt="Hoarded Memories: A Hoarding Horror Anthology cover" loading="lazy" />
+              <img src="cover-hoarded-memories.jpg" alt="Hoarded Memories: A Hoarding Horror Anthology cover" width="800" height="1273" loading="lazy" />
               <div class="featured-card-body">
                 <div class="featured-card-title">Hoarded Memories</div>
                 <div class="featured-card-meta">October 2026 &bull; Horror Fiction</div>
@@ -826,7 +742,7 @@
             </div>
 
             <div class="featured-card">
-              <img src="cover-lustful-terrors-2.jpg" alt="Lustful Terrors Vol. 2 cover" loading="lazy" />
+              <img src="cover-lustful-terrors-2.jpg" alt="Lustful Terrors Vol. 2 cover" width="800" height="1277" loading="lazy" />
               <div class="featured-card-body">
                 <div class="featured-card-title">Lustful Terrors Vol. 2</div>
                 <div class="featured-card-meta">October 2026 &bull; Horror Fiction</div>
@@ -836,7 +752,7 @@
             </div>
 
             <div class="featured-card">
-              <img src="cover-terror-tract.jpg" alt="Terror Tract: E-zine October 2019 cover" loading="lazy" />
+              <img src="cover-terror-tract.jpg" alt="Terror Tract: E-zine October 2019 cover" width="333" height="500" loading="lazy" />
               <div class="featured-card-body">
                 <div class="featured-card-title">Terror Tract: E-zine</div>
                 <div class="featured-card-meta">October 2019 &bull; Horror Fiction</div>
@@ -846,7 +762,7 @@
             </div>
 
             <div class="featured-card">
-              <img src="cover-deep-fried-horror.jpg" alt="Deep Fried Horror Father's Day Edition cover" loading="lazy" />
+              <img src="cover-deep-fried-horror.jpg" alt="Deep Fried Horror Father's Day Edition cover" width="907" height="1360" loading="lazy" />
               <div class="featured-card-body">
                 <div class="featured-card-title">Deep Fried Horror: Father&rsquo;s Day Edition</div>
                 <div class="featured-card-meta">June 2019 &bull; Horror Fiction</div>
@@ -854,6 +770,101 @@
                 <a class="featured-card-link" href="https://www.amazon.com/dp/1072824191/?tag=220500b-20" target="_blank" rel="noreferrer">Get It on Amazon</a>
               </div>
             </div>
+
+          </div>
+        </div>
+
+        <!-- Non-Fiction: newest to oldest -->
+        <div class="featured-section" id="nonfiction">
+          <span class="label">Religious Trauma</span>
+          <hr class="bleeder" />
+          <h2 class="h-section">Non-Fiction</h2>
+          <div class="books-grid" style="margin-top:2rem;">
+
+            <article class="book-card" data-genre="nonfiction">
+              <div class="book-cover-wrap">
+                <img src="cover-one-more-verse.jpg" alt="One More Verse cover" width="800" height="1200" loading="lazy" />
+              </div>
+              <div class="book-card-top">
+                <div>
+                  <div class="book-genre">Theological Criticism</div>
+                  <h2 class="book-title">One More Verse</h2>
+                </div>
+                <span class="availability-tag">Available</span>
+              </div>
+              <p class="book-desc">For generations of Independent Fundamental Baptists, the altar call was where faith became visible. Jonathan Grisham grew up under those invitations. He asks where they came from, what they were built to do, and whether Scripture requires them. Published November 21, 2026. 151 pages.</p>
+              <div class="book-actions">
+                <a class="btn btn-blood" href="https://www.amazon.com/dp/B0HSK215QB/?tag=220500b-20" target="_blank" rel="noreferrer">Read $2.99</a>
+                <a class="btn btn-ghost" href="/books/one-more-verse">Full Details</a>
+              </div>
+            </article>
+
+            <article class="book-card" data-genre="nonfiction">
+              <div class="book-cover-wrap">
+                <img src="cover-christian-home-industry.jpg" alt="The Christian Home Industry cover" width="1242" height="1999" loading="lazy" />
+              </div>
+              <div class="book-card-top">
+                <div>
+                  <div class="book-genre">Theological Criticism</div>
+                  <h2 class="book-title">The Christian Home Industry</h2>
+                </div>
+                <span class="availability-tag">Available</span>
+              </div>
+              <div class="severity-row">
+                <span class="severity-label">Severity</span>
+                <div class="severity-marks" role="img" aria-label="Severity 2 of 4">
+                  <span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span>
+                </div>
+              </div>
+              <p class="book-desc">What happens when the Christian home stops being shelter and becomes evidence? Examines the network of churches, schools, dress codes, authority structures, and ministry pipelines that taught families to perform holiness. Harmful Theological Books, Volume 2. 128 pages.</p>
+              <div class="book-actions">
+                <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H6ZPKPJ3/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
+                <a class="btn btn-ghost" href="/books/the-christian-home-industry">Full Details</a>
+              </div>
+            </article>
+
+            <article class="book-card" data-genre="nonfiction">
+              <div class="book-cover-wrap">
+                <img src="cover-when-obedience-becomes-harm.jpg" alt="When Obedience Becomes Harm cover" width="932" height="1500" loading="lazy" />
+              </div>
+              <div class="book-card-top">
+                <div>
+                  <div class="book-genre">Theological Criticism</div>
+                  <h2 class="book-title">When Obedience Becomes Harm</h2>
+                </div>
+                <span class="availability-tag">Available</span>
+              </div>
+              <p class="book-desc">An examination of the household theology behind Created to Be His Help Meet and To Train Up a Child. Not a rejection of Scripture. A critique of what happens when Scripture is used to protect authority more carefully than it protects wives and children. Published June 28, 2026.</p>
+              <div class="book-actions">
+                <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H3VNGBCD/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
+                <a class="btn btn-ghost" href="/books/when-obedience-becomes-harm">Full Details</a>
+              </div>
+            </article>
+
+            <article class="book-card" data-genre="nonfiction">
+              <div class="book-cover-wrap">
+                <img src="cover-growing-up.jpg" alt="Growing Up Independent Baptist cover" width="971" height="1500" loading="lazy" />
+              </div>
+              <div class="book-card-top">
+                <div>
+                  <div class="book-genre">Religious Trauma Memoir</div>
+                  <h2 class="book-title">Growing Up Independent Baptist</h2>
+                </div>
+                <span class="availability-tag availability-tag--special">2nd Edition</span>
+              </div>
+              <div class="severity-row">
+                <span class="severity-label">Severity</span>
+                <div class="severity-marks" role="img" aria-label="Severity 2 of 4">
+                  <span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span>
+                </div>
+              </div>
+              <p class="book-desc">This is the one that is not fiction. The IFB does not announce itself as a cult. It announces itself as the truth, and if you are raised inside it you have no frame of reference for the difference. Jonathan was expelled from Bible college when his sexuality was discovered.</p>
+              <div class="book-actions">
+                <a class="btn btn-blood" href="https://www.amazon.com/Growing-Up-Independent-Baptist-2nd-ebook/dp/B0CM4268ZJ/?&linkCode=ll2&tag=220500b-20&linkId=0e0775a86cd26c5849d7598aebe70369&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Read Now</a>
+                <a class="btn btn-ghost" href="/books/growing-up-independent-baptist">Full Details</a>
+                <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
+              </div>
+            </article>
 
           </div>
         </div>
@@ -910,14 +921,14 @@
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.book-card[data-genre]');
+    const shelves = ['fiction', 'anthologies', 'nonfiction'].map(id => document.getElementById(id));
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const f = btn.dataset.filter;
-        cards.forEach(c => {
-          c.hidden = f !== 'all' && c.dataset.genre !== f;
+        shelves.forEach(shelf => {
+          shelf.hidden = f !== 'all' && shelf.id !== f;
         });
       });
     });
