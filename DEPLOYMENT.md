@@ -7,6 +7,7 @@ The Worker is connected to GitHub via Cloudflare Workers Builds.
 - wrangler reads wrangler.toml (assets directory = ./, main = _worker.js) and uploads.
 - Worker secrets are preserved across deploys; they are never wiped by a deploy.
 - Live in ~1-3 minutes. Verify at https://jonathangrishamauthor.com.
+- After deploy, GitHub Actions runs scripts/indexnow.js (free) to submit pages changed in the last commit to IndexNow; a failure never fails the deploy.
 
 ## To deploy a change (no terminal needed)
 1. On GitHub, edit the file (or Add file > Upload files) in the repo.
