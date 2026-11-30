@@ -1051,7 +1051,7 @@
     const tabSections = document.querySelectorAll('.tab-section');
     const tabLinks = document.querySelectorAll('.tab-link');
 
-    function activateTab(tabId) {
+    function activateTab(tabId, initial) {
       tabSections.forEach(s => s.classList.remove('tab-active'));
       tabLinks.forEach(a => a.classList.remove('tab-nav-active'));
       // Hero shows on the Books tab only.
@@ -1060,7 +1060,7 @@
       if (target) {
         target.classList.add('tab-active');
         const panels = document.getElementById('tab-panels');
-        if (panels) {
+        if (panels && !initial) {
           const offset = panels.getBoundingClientRect().top + window.scrollY - 80;
           window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
         }
@@ -1068,7 +1068,7 @@
       tabLinks.forEach(a => {
         if (a.getAttribute('data-tab') === tabId) a.classList.add('tab-nav-active');
       });
-      history.replaceState(null, '', '#' + tabId);
+      if (!initial) history.replaceState(null, '', '#' + tabId);
     }
 
     document.querySelectorAll('a[data-tab]').forEach(link => {
@@ -1083,7 +1083,7 @@
     if (initialHash && validTabs.includes(initialHash)) {
       activateTab(initialHash);
     } else {
-      activateTab('books');
+      activateTab('books', true); // open at the top so the hero shows first
     }
 
     // ---- CONTACT FORM TABS ----
