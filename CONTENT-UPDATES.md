@@ -9,11 +9,8 @@ How to make common content changes. All changes go live by committing to main (a
 4. Add a card for it in index.html (books grid) and to the "Also Available" related grids on other book pages.
 5. Commit to main.
 
-## Edit homepage copy (hero, about, music, fair warning)
+## Edit homepage copy (hero, about, fair warning)
 Edit index.html. Preserve voice and the dark theme. Keep the bio language exactly: "lay leader in the United Methodist Church", "active member of New Life UMC". No ordination wording. No em dashes.
-
-## Update music section
-Edit the music block in index.html (album title, tracklist, streaming links). Album art can live in the repo or R2.
 
 ## Image rules (performance)
 - Covers: <= 800px wide, optimized JPEG/PNG, under ~250 KB.

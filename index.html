@@ -60,34 +60,6 @@
     "publisher": { "@id": "https://jonathangrishamauthor.com/#author" }
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MusicAlbum",
-    "name": "Deconstruction Roots",
-    "datePublished": "2025-08-16",
-    "genre": ["Bluegrass", "Folk", "Gospel", "Appalachian"],
-    "byArtist": {
-      "@type": "MusicGroup",
-      "name": "Rust and Redemption",
-      "url": "https://open.spotify.com/artist/2glI04qfXak4iWF7SKpYkX",
-      "member": { "@type": "Person", "name": "Jonathan Grisham", "url": "https://jonathangrishamauthor.com" }
-    },
-    "numTracks": 10,
-    "track": [
-      {"@type": "MusicRecording", "name": "Hymn for the Ones Who Left", "position": 1},
-      {"@type": "MusicRecording", "name": "Ain't No Hell Like Home", "position": 2},
-      {"@type": "MusicRecording", "name": "If God Had Stayed for Supper", "position": 3},
-      {"@type": "MusicRecording", "name": "I Don't Want No Mansion", "position": 4},
-      {"@type": "MusicRecording", "name": "Easier Not to Steal", "position": 5},
-      {"@type": "MusicRecording", "name": "For the Broken", "position": 6},
-      {"@type": "MusicRecording", "name": "Hallowed Ground", "position": 7},
-      {"@type": "MusicRecording", "name": "Didn't Expect That", "position": 8},
-      {"@type": "MusicRecording", "name": "No One's Buried Right in This Town", "position": 9},
-      {"@type": "MusicRecording", "name": "Y'all Means All", "position": 10}
-    ]
-  }
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +70,8 @@
 
   <style>
     /* TAB SYSTEM */
+    .featured-cover[hidden] { display: none; }
+    .hero-layout:has(.featured-cover[hidden]) { grid-template-columns: 1fr; }
     .tab-section { display: none; }
     .tab-section.tab-active { display: block; }
 
@@ -193,7 +167,6 @@
       <nav aria-label="Main navigation">
         <a href="/books" class="tab-link tab-nav-active" data-tab="books">Books</a>
         <a href="/about" class="tab-link" data-tab="about">About</a>
-        <a href="#music" class="tab-link" data-tab="music">Music</a>
         <a href="/shop" style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;color:var(--muted);font-size:inherit;transition:color 0.18s;">Shop</a>
         <a href="#signed" class="tab-link" data-tab="signed">Contact</a>
       </nav>
@@ -838,9 +811,6 @@
                   He is a queer writer, a lay leader in the United Methodist Church, and an active member of New Life UMC in Knoxville. He holds certifications in both Basic and Exceptional Hospitality through the UMC Lay Servant Ministries program.
                 </p>
                 <p>
-                  He also records and releases music under the name <strong>Rust and Redemption</strong>: blues, country, and gospel-inflected originals built around piano and voice. His debut album <em>Deconstruction Roots</em> was released August 16, 2025.
-                </p>
-                <p>
                   He lives outside Knoxville with his husband David, six dogs, six cats, and chickens.
                 </p>
               </div>
@@ -853,94 +823,6 @@
             </div>
 
           </div>
-        </div>
-      </section>
-
-      <!-- MUSIC TAB -->
-      <section class="section tab-section" id="music">
-        <div class="container">
-
-          <div style="margin-bottom:2.2rem;">
-            <span class="label label--rust">Rust and Redemption</span>
-            <hr class="bleeder" style="background: linear-gradient(90deg, var(--rust-bright), transparent 60%);" />
-            <h2 class="h-section">Music</h2>
-          </div>
-
-          <!-- PROJECT DESCRIPTION -->
-          <div style="max-width:680px; margin-bottom:3rem;">
-            <p style="font-family:'Cormorant Garamond',serif; font-size:1.18rem; line-height:1.75; color:var(--text); margin-bottom:1rem;">
-              Rust and Redemption is the music project of Jonathan Grisham. Blues roots. Country bones. Gospel feeling without the cruelty people sold as gospel. Piano-driven originals about grief, survival, faith, and what it costs to leave something that tried to own you.
-            </p>
-            <p style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; line-height:1.72; color:var(--ash);">
-              The same territory as the books, but in a different register. The songs don't resolve cleanly. That's the point.
-            </p>
-          </div>
-
-          <!-- ALBUM FEATURE -->
-          <div class="music-album-grid">
-
-            <!-- Album art / identity block -->
-            <div class="music-art-block">
-              <div class="music-art-frame" aria-label="Deconstruction Roots album art">
-                <div class="music-art-inner">
-                  <div class="music-art-title">Deconstruction<br>Roots</div>
-                  <div class="music-art-sub">Rust and Redemption</div>
-                  <div class="music-art-year">2025</div>
-                </div>
-              </div>
-              <div class="music-format-note">Bluegrass &bull; Folk &bull; Gospel &bull; Appalachian</div>
-            </div>
-
-            <!-- Album detail -->
-            <div class="music-detail-block">
-              <div style="font-family:'Special Elite',monospace; font-size:0.58rem; letter-spacing:0.28em; color:var(--rust-bright); text-transform:uppercase; margin-bottom:0.5rem;">Debut Album, Released August 16, 2025</div>
-              <h3 style="font-family:'Cinzel',serif; font-size:1.9rem; font-weight:900; color:var(--text); line-height:1.1; margin-bottom:1.1rem;">Deconstruction Roots</h3>
-
-              <p style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; line-height:1.72; color:var(--ash); margin-bottom:1.5rem;">
-                Ten original songs about loss, grief, faith tension, hypocrisy, and pride. The album started as a bluegrass record and ended up as something harder to categorize. It sounds like a front porch and a long argument with God and a funeral where not everyone was sad. The title is not a metaphor. It means what it says.
-              </p>
-
-              <!-- Tracklist -->
-              <div class="tracklist">
-                <div class="tracklist-header">Tracklist</div>
-                <ol class="tracklist-items">
-                  <li><span class="track-num">01</span><span class="track-name">Hymn for the Ones Who Left</span></li>
-                  <li><span class="track-num">02</span><span class="track-name">Ain't No Hell Like Home</span></li>
-                  <li><span class="track-num">03</span><span class="track-name">If God Had Stayed for Supper</span></li>
-                  <li><span class="track-num">04</span><span class="track-name">I Don't Want No Mansion</span></li>
-                  <li><span class="track-num">05</span><span class="track-name">Easier Not to Steal</span></li>
-                  <li><span class="track-num">06</span><span class="track-name">For the Broken</span></li>
-                  <li><span class="track-num">07</span><span class="track-name">Hallowed Ground</span></li>
-                  <li><span class="track-num">08</span><span class="track-name">Didn't Expect That</span></li>
-                  <li><span class="track-num">09</span><span class="track-name">No One's Buried Right in This Town</span></li>
-                  <li><span class="track-num">10</span><span class="track-name">Y'all Means All</span></li>
-                </ol>
-              </div>
-
-              <!-- Streaming links -->
-              <div class="music-stream-grid">
-                <a class="music-stream-btn" href="https://open.spotify.com/artist/2glI04qfXak4iWF7SKpYkX" target="_blank" rel="noreferrer" aria-label="Listen on Spotify">
-                  <svg class="stream-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                  <span>Spotify</span>
-                </a>
-                <a class="music-stream-btn" href="https://music.apple.com/us/artist/rust-and-redemption/1781236477" target="_blank" rel="noreferrer" aria-label="Listen on Apple Music">
-                  <svg class="stream-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6zM10 16a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm8-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>
-                  <span>Apple Music</span>
-                </a>
-                <a class="music-stream-btn" href="https://www.amazon.com/music/player/albums/B0D97BPMCL" target="_blank" rel="noreferrer" aria-label="Listen on Amazon Music">
-                  <svg class="stream-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.09.48-.255.19-.54.358-.868.507-1.815.84-3.768 1.364-5.852 1.57a22.56 22.56 0 01-2.554.14c-4.98 0-9.347-1.382-13.103-4.148-.146-.105-.178-.234-.1-.38l-.23.023zM6.92 7.01c.538-.608 1.258-.906 2.16-.895h.059c.826 0 1.503.241 2.03.719.53.48.795 1.136.795 1.97v.143H9.878c-.018-.512-.146-.9-.38-1.165a1.216 1.216 0 00-.948-.398c-.4 0-.71.135-.93.408-.22.27-.33.636-.33 1.096 0 .42.107.773.32 1.06.213.285.596.575 1.147.869l1.206.646c.85.457 1.457.954 1.822 1.494.363.538.546 1.19.546 1.955 0 .908-.27 1.644-.807 2.207-.538.563-1.262.844-2.172.844-.982 0-1.742-.284-2.28-.85-.538-.566-.807-1.35-.807-2.35v-.25h2.087c.018.624.157 1.094.418 1.408.26.315.632.472 1.117.472.43 0 .762-.14.994-.42.233-.28.35-.655.35-1.127 0-.422-.12-.78-.36-1.073-.24-.293-.64-.576-1.199-.85l-1.19-.63c-.8-.42-1.38-.892-1.74-1.42a3.504 3.504 0 01-.543-1.95c0-.862.268-1.56.805-2.167zm8.332-.802h2.128v10.63H15.25V6.208zm3.43 0h2.128v10.63h-2.127V6.208z"/></svg>
-                  <span>Amazon Music</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- MAILING LIST CTA for music -->
-          <div class="music-list-cta">
-            <p>New music, behind-the-scenes notes, and early access come through the mailing list first.</p>
-            <a class="btn btn-rust" href="https://www.facebook.com/jonathangrishamauthor" target="_blank" rel="noreferrer">Follow on Facebook</a>
-          </div>
-
         </div>
       </section>
 
@@ -1137,7 +1019,6 @@
           <a href="/about" class="tab-link" data-tab="about">About</a>
           <a href="/appalachian-horror">Appalachian Horror</a>
           <a href="/religious-trauma-books">Religious Trauma Books</a>
-          <a href="#music" class="tab-link" data-tab="music">Music</a>
           <a href="/shop">Shop</a>
           <a href="#signed" class="tab-link" data-tab="signed">Contact</a>
           <a href="/press">Press</a>
@@ -1174,6 +1055,8 @@
     function activateTab(tabId) {
       tabSections.forEach(s => s.classList.remove('tab-active'));
       tabLinks.forEach(a => a.classList.remove('tab-nav-active'));
+      // Featured book shows on the Books tab only.
+      document.querySelector('.featured-cover').hidden = tabId !== 'books';
       const target = document.getElementById(tabId);
       if (target) {
         target.classList.add('tab-active');
@@ -1197,7 +1080,7 @@
     });
 
     const initialHash = window.location.hash.replace('#', '');
-    const validTabs = ['books', 'about', 'music', 'signed'];
+    const validTabs = ['books', 'about', 'signed'];
     if (initialHash && validTabs.includes(initialHash)) {
       activateTab(initialHash);
     } else {

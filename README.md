@@ -1,6 +1,6 @@
 # jonathangrishamauthor.com
 
-Cloudflare Workers site with form handler, music section, and Amazon PA API auto-sync.
+Cloudflare Workers site with form handler and Amazon PA API auto-sync.
 
 ## Push to GitHub (one-time setup)
 
