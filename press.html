@@ -20,127 +20,27 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Special+Elite&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .press-grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-    @media (max-width: 760px) {
-      .press-grid { grid-template-columns: 1fr; }
-    }
-    .press-photo {
-      width: 100%;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      display: block;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-    .photo-note {
-      font-family: 'Special Elite', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ash);
-      margin-top: 0.6rem;
-    }
-    .bio-short {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.08rem;
-      line-height: 1.78;
-      color: var(--text);
-      margin-bottom: 1.2rem;
-    }
-    .credits-list {
-      list-style: none;
-      padding: 0;
-      margin: 1rem 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .credits-list li {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      color: var(--ash);
-      padding-left: 1rem;
-      border-left: 2px solid var(--blood);
-      line-height: 1.5;
-    }
-    .credits-list li em { color: var(--text); font-style: italic; }
-    .covers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 1.2rem;
-      margin-top: 1.5rem;
-    }
-    .cover-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .cover-item img {
-      width: 100%;
-      display: block;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-    .cover-item-title {
-      font-family: 'Special Elite', monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ash);
-      line-height: 1.4;
-    }
-    .cover-item a {
-      font-family: 'Special Elite', monospace;
-      font-size: 0.52rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--blood);
-      text-decoration: none;
-    }
-    .cover-item a:hover { text-decoration: underline; }
-    .contact-block {
-      margin-top: 4rem;
-      padding: 2rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-left: 3px solid var(--blood);
-      max-width: 600px;
-    }
-    .contact-block p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      color: var(--ash);
-      line-height: 1.7;
-      margin-bottom: 1.2rem;
-    }
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin: 1.5rem 0 2rem;
-    }
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .stat-num {
-      font-family: 'Cinzel', serif;
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1;
-    }
-    .stat-desc {
-      font-family: 'Special Elite', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ash);
-    }
+    .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 1.8rem; margin-top: 2rem; }
+    .shelf.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .shelf.seven { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.6rem 1.1rem; }
+    .shelf-book img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+    .shelf-book > a:hover img { filter: brightness(1.12); }
+    .shelf-book h2, .shelf-book h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.2; margin: 0.9rem 0 0.35rem; color: var(--text); }
+    .shelf.seven h3 { font-size: 1.1rem; margin-top: 0.6rem; }
+    .shelf-book h2 a, .shelf-book h3 a { color: inherit; text-decoration: none; }
+    .shelf-book h2 a:hover, .shelf-book h3 a:hover { text-decoration: underline; }
+    .shelf-book p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.45; color: #cfc5b8; margin: 0; }
+    .shelf-book .shelf-status { color: var(--blood-bright); font-weight: 600; margin-top: 0.4rem; }
+    .plain { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.65; color: var(--text); max-width: 40em; }
+    .plain p { margin: 0 0 1.1rem; }
+    .plain a:not(.btn), .credits a { color: var(--blood-bright); text-decoration: underline; text-underline-offset: 3px; }
+    .credits { list-style: none; padding: 0; margin: 1rem 0 0; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.8; }
+    .block { margin-top: 3.6rem; }
+    .who { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 3.4rem; align-items: start; margin-top: 2rem; }
+    .who img { width: 100%; height: auto; display: block; }
+    .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+    @media (max-width: 900px) { .shelf, .shelf.five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.1rem; } .shelf.seven { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .who { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } .who img { max-width: 320px; } }
   </style>
 </head>
 <body>
@@ -165,136 +65,94 @@
   <main>
     <section class="section">
       <div class="container">
-
-        <div style="margin-bottom:2.5rem;">
-          <span class="label">Press Kit</span>
-          <hr class="bleeder" />
-          <h1 class="h-section">Press &amp; Media</h1>
-          <p class="section-sub">For interview requests, review copies, and media inquiries, use the contact form below. Response within a few days.</p>
-        </div>
-
-        <!-- Bio + photo -->
-        <div class="press-grid">
+        <h1 class="h-section">Press</h1>
+        <div class="who">
           <div>
-            <img src="images/jonathan-grisham.jpg" alt="Author Jonathan Grisham" class="press-photo" />
-            <p class="photo-note">High-res photo available on request</p>
+            <img src="images/jonathan-grisham.jpg" alt="Author Jonathan Grisham" width="800" height="1067" />
+            <p class="plain" style="font-size:1.1rem;margin-top:0.8rem;">High-res photo available on request.</p>
           </div>
-          <div>
-            <h2 class="h-section" style="font-size:1.4rem;margin-bottom:1rem;">Short Bio</h2>
-            <p class="bio-short">
-              Jonathan Grisham is an extreme horror and splatterpunk author based in East Tennessee. His fiction has appeared in <em>Terror Tract</em> alongside Edward Lee and Ray Garton, in <em>Deep Fried Horror: Father's Day Edition</em>, in <em>Hoarded Memories</em>, in <em>Lustful Terrors Vol. 2</em>, and in <em>Undead Appalachia</em>. His memoir <em>Growing Up Independent Baptist</em> is a first-person account of religious abuse inside the Independent Fundamental Baptist movement. He has published fourteen books.
-            </p>
-            <p class="bio-short">
-              He is a queer writer, a lay leader in the United Methodist Church, and an active member of New Life UMC in Knoxville.
-            </p>
-            <p class="bio-short">
-              He lives outside Knoxville with his husband David, six dogs, six cats, and chickens.
-            </p>
-
-            <div class="stats-row">
-              <div class="stat-item"><span class="stat-num">14</span><span class="stat-desc">Books published</span></div>
-              <div class="stat-item"><span class="stat-num">5</span><span class="stat-desc">Anthology appearances</span></div>
-            </div>
-
-            <h2 class="h-section" style="font-size:1.2rem;margin-bottom:0.8rem;">Publication Credits</h2>
-            <ul class="credits-list">
-              <li><em>Undead Appalachia</em>, November 2026</li>
-              <li><em>Hoarded Memories: A Hoarding Horror Anthology</em>, October 2026</li>
-              <li><em>Lustful Terrors Vol. 2</em>, October 2026</li>
-              <li><em>Terror Tract: E-zine</em>, October 2019, alongside Edward Lee and Ray Garton</li>
-              <li><em>Deep Fried Horror: Father's Day Edition</em>, June 2019</li>
-            </ul>
+          <div class="plain">
+            <p>Jonathan Grisham is an extreme horror and splatterpunk author based in East Tennessee. His fiction has appeared in <em>Terror Tract</em> alongside Edward Lee and Ray Garton, in <em>Deep Fried Horror: Father's Day Edition</em>, in <em>Hoarded Memories</em>, in <em>Lustful Terrors Vol. 2</em>, and in <em>Undead Appalachia</em>. His memoir <em>Growing Up Independent Baptist</em> is a first-person account of religious abuse inside the Independent Fundamental Baptist movement. He has published fourteen books.</p>
+            <p>He is a queer writer, a lay leader in the United Methodist Church, and an active member of New Life UMC in Knoxville.</p>
+            <p>He lives outside Knoxville with his husband David, six dogs, six cats, and chickens.</p>
+            <p>For interviews, review copies, or podcasts, use the form. Jonathan responds directly.</p>
+            <div class="acts"><a class="btn btn-blood" href="/#signed" onclick="sessionStorage.setItem('pressTab','press')">Press form</a></div>
           </div>
         </div>
 
-        <!-- Cover images -->
-        <div style="margin-top:4rem;">
-          <span class="label">Assets</span>
-          <hr class="bleeder" />
-          <h2 class="h-section">Cover Images</h2>
-          <p class="section-sub">Right-click to save. High-resolution originals available on request.</p>
-          <div class="covers-grid">
-            <div class="cover-item">
-              <a href="/books/kept-warm-for-the-mountain" style="display:block;"><img src="cover-kept-warm.png" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
-              <span class="cover-item-title">Kept Warm for the Mountain</span>
-              <a href="/books/kept-warm-for-the-mountain">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/spur" style="display:block;"><img src="cover-spur.jpg" alt="SPUR cover" loading="lazy" /></a>
-              <span class="cover-item-title">SPUR</span>
-              <a href="/books/spur">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/the-big-orange-monster-fucked-up" style="display:block;"><img src="cover-big-orange-monster.jpg" alt="The Big Orange Monster Fucked Up cover" loading="lazy" /></a>
-              <span class="cover-item-title">The Big Orange Monster Fucked Up</span>
-              <a href="/books/the-big-orange-monster-fucked-up">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/my-baby" style="display:block;"><img src="cover-my-baby.jpg" alt="My Baby cover" loading="lazy" /></a>
-              <span class="cover-item-title">My Baby</span>
-              <a href="/books/my-baby">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/angels" style="display:block;"><img src="cover-angels.jpg" alt="Angels cover" loading="lazy" /></a>
-              <span class="cover-item-title">Angels</span>
-              <a href="/books/angels">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/the-devil-finds-a-home" style="display:block;"><img src="cover-devil.jpg" alt="The Devil Finds a Home cover" loading="lazy" /></a>
-              <span class="cover-item-title">The Devil Finds a Home</span>
-              <a href="/books/the-devil-finds-a-home">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/growing-up-independent-baptist" style="display:block;"><img src="cover-growing-up.jpg" alt="Growing Up Independent Baptist cover" loading="lazy" /></a>
-              <span class="cover-item-title">Growing Up Independent Baptist</span>
-              <a href="/books/growing-up-independent-baptist">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/when-obedience-becomes-harm" style="display:block;"><img src="cover-when-obedience-becomes-harm.jpg" alt="When Obedience Becomes Harm cover" loading="lazy" /></a>
-              <span class="cover-item-title">When Obedience Becomes Harm</span>
-              <a href="/books/when-obedience-becomes-harm">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/the-christian-home-industry" style="display:block;"><img src="cover-christian-home-industry.jpg" alt="The Christian Home Industry cover" loading="lazy" /></a>
-              <span class="cover-item-title">The Christian Home Industry</span>
-              <a href="/books/the-christian-home-industry">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/wardens-of-the-hollow" style="display:block;"><img src="cover-wardens-of-the-hollow.jpg" alt="Wardens of the Hollow cover" loading="lazy" /></a>
-              <span class="cover-item-title">Wardens of the Hollow</span>
-              <a href="/books/wardens-of-the-hollow">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/dead-kids-dont-get-care-packages" style="display:block;"><img src="cover-dead-kids.jpg" alt="Dead Kids Don't Get Care Packages cover" loading="lazy" /></a>
-              <span class="cover-item-title">Dead Kids Don't Get Care Packages</span>
-              <a href="/books/dead-kids-dont-get-care-packages">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/bear-with-me" style="display:block;"><img src="cover-bear-with-me.jpg" alt="Bear With Me cover" loading="lazy" /></a>
-              <span class="cover-item-title">Bear With Me</span>
-              <a href="/books/bear-with-me">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/rented-pretty" style="display:block;"><img src="cover-rented-pretty.jpg" alt="Rented Pretty cover" loading="lazy" /></a>
-              <span class="cover-item-title">Rented Pretty</span>
-              <a href="/books/rented-pretty">Book page</a>
-            </div>
-            <div class="cover-item">
-              <a href="/books/one-more-verse" style="display:block;"><img src="cover-one-more-verse.jpg" alt="One More Verse cover" loading="lazy" /></a>
-              <span class="cover-item-title">One More Verse</span>
-              <a href="/books/one-more-verse">Book page</a>
-            </div>
+        <div class="block">
+          <h2 class="h-section">Covers</h2>
+          <p class="plain">Right-click to save. High-resolution originals available on request.</p>
+          <div class="shelf seven">
+          <article class="shelf-book">
+            <a href="/books/rented-pretty"><img src="/cover-rented-pretty.jpg" width="800" height="1288" alt="Rented Pretty cover" loading="lazy" /></a>
+            <h3><a href="/books/rented-pretty">Rented Pretty</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/bear-with-me"><img src="/cover-bear-with-me.jpg" width="800" height="1194" alt="Bear With Me cover" loading="lazy" /></a>
+            <h3><a href="/books/bear-with-me">Bear With Me</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/dead-kids-dont-get-care-packages"><img src="/cover-dead-kids.jpg" width="800" height="1201" alt="Dead Kids Don't Get Care Packages cover" loading="lazy" /></a>
+            <h3><a href="/books/dead-kids-dont-get-care-packages">Dead Kids Don't Get Care Packages</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/wardens-of-the-hollow"><img src="/cover-wardens-of-the-hollow.jpg" width="625" height="1000" alt="Wardens of the Hollow cover" loading="lazy" /></a>
+            <h3><a href="/books/wardens-of-the-hollow">Wardens of the Hollow</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/the-big-orange-monster-fucked-up"><img src="/cover-big-orange-monster.jpg" width="800" height="1234" alt="The Big Orange Monster Fucked Up cover" loading="lazy" /></a>
+            <h3><a href="/books/the-big-orange-monster-fucked-up">The Big Orange Monster Fucked Up</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/spur"><img src="/cover-spur.jpg" width="800" height="1236" alt="SPUR cover" loading="lazy" /></a>
+            <h3><a href="/books/spur">SPUR</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/kept-warm-for-the-mountain"><img src="/cover-kept-warm.png" width="311" height="500" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
+            <h3><a href="/books/kept-warm-for-the-mountain">Kept Warm for the Mountain</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/my-baby"><img src="/cover-my-baby.jpg" width="700" height="1117" alt="My Baby cover" loading="lazy" /></a>
+            <h3><a href="/books/my-baby">My Baby</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/the-devil-finds-a-home"><img src="/cover-devil.jpg" width="800" height="1273" alt="The Devil Finds a Home cover" loading="lazy" /></a>
+            <h3><a href="/books/the-devil-finds-a-home">The Devil Finds a Home</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/angels"><img src="/cover-angels.jpg" width="800" height="1277" alt="Angels cover" loading="lazy" /></a>
+            <h3><a href="/books/angels">Angels</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/one-more-verse"><img src="/cover-one-more-verse.jpg" width="800" height="1200" alt="One More Verse cover" loading="lazy" /></a>
+            <h3><a href="/books/one-more-verse">One More Verse</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/the-christian-home-industry"><img src="/cover-christian-home-industry.jpg" width="1242" height="1999" alt="The Christian Home Industry cover" loading="lazy" /></a>
+            <h3><a href="/books/the-christian-home-industry">The Christian Home Industry</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/when-obedience-becomes-harm"><img src="/cover-when-obedience-becomes-harm.jpg" width="932" height="1500" alt="When Obedience Becomes Harm cover" loading="lazy" /></a>
+            <h3><a href="/books/when-obedience-becomes-harm">When Obedience Becomes Harm</a></h3>
+          </article>
+          <article class="shelf-book">
+            <a href="/books/growing-up-independent-baptist"><img src="/cover-growing-up.jpg" width="971" height="1500" alt="Growing Up Independent Baptist cover" loading="lazy" /></a>
+            <h3><a href="/books/growing-up-independent-baptist">Growing Up Independent Baptist</a></h3>
+          </article>
           </div>
         </div>
 
-        <!-- Contact -->
-        <div class="contact-block">
-          <span class="label">Contact</span>
-          <h2 class="h-section" style="font-size:1.3rem;margin:0.6rem 0 0.8rem;">Media Inquiries</h2>
-          <p>For interviews, review copies, podcast appearances, or other press requests, use the Press &amp; Media form. Jonathan responds directly. No publicist.</p>
-          <a class="btn btn-blood" href="/#signed" onclick="sessionStorage.setItem('pressTab','press')">Press &amp; Media Form</a>
+        <div class="block">
+          <h2 class="h-section">Anthologies</h2>
+          <ul class="credits">
+            <li><a href="/books/undead-appalachia"><em>Undead Appalachia</em></a>, November 2026</li>
+            <li><a href="/books/hoarded-memories"><em>Hoarded Memories</em></a>, October 2026</li>
+            <li><a href="/books/lustful-terrors-vol-2"><em>Lustful Terrors Vol. 2</em></a>, October 2026</li>
+            <li><a href="/books/terror-tract"><em>Terror Tract: E-zine</em></a>, October 2019, alongside Edward Lee and Ray Garton</li>
+            <li><a href="/books/deep-fried-horror"><em>Deep Fried Horror: Father's Day Edition</em></a>, June 2019</li>
+          </ul>
         </div>
-
       </div>
     </section>
   </main>
