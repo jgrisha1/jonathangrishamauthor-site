@@ -70,8 +70,7 @@
 
   <style>
     /* TAB SYSTEM */
-    .featured-cover[hidden] { display: none; }
-    .hero-layout:has(.featured-cover[hidden]) { grid-template-columns: 1fr; }
+    .hero[hidden] { display: none; }
     .tab-section { display: none; }
     .tab-section.tab-active { display: block; }
 
@@ -1055,8 +1054,8 @@
     function activateTab(tabId) {
       tabSections.forEach(s => s.classList.remove('tab-active'));
       tabLinks.forEach(a => a.classList.remove('tab-nav-active'));
-      // Featured book shows on the Books tab only.
-      document.querySelector('.featured-cover').hidden = tabId !== 'books';
+      // Hero shows on the Books tab only.
+      document.querySelector('.hero').hidden = tabId !== 'books';
       const target = document.getElementById(tabId);
       if (target) {
         target.classList.add('tab-active');
