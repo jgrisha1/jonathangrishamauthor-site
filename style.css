@@ -63,7 +63,7 @@ body::after {
   content: '';
   position: fixed; inset: 0; z-index: 8999;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 20%, transparent 38%, rgba(0,0,0,0.78) 100%);
+  background: radial-gradient(ellipse at 50% 20%, transparent 45%, rgba(0,0,0,0.28) 100%);
 }
 
 /* ---- LAYOUT ---- */

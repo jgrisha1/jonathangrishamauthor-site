@@ -7,16 +7,16 @@
   <meta name="theme-color" content="#090608" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Big Orange Monster Fucked Up | Jonathan Grisham</title>
-  <meta name="description" content="Splatterpunk political satire at maximum severity. Body horror, broadcast dread, and authoritarian rot made flesh." />
+  <meta name="description" content="The screens start sweating first. Then come the teeth. The mouths. The chanting crowds. The thing growing behind the broadcast." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://jonathangrishamauthor.com/books/the-big-orange-monster-fucked-up" />
   <meta property="og:title" content="The Big Orange Monster Fucked Up | Jonathan Grisham" />
-  <meta property="og:description" content="Something is pushing through the television screens. Splatterpunk political horror at maximum severity." />
+  <meta property="og:description" content="The screens start sweating first. Then come the teeth. The mouths. The chanting crowds. The thing growing behind the broadcast." />
   <meta property="og:image" content="https://jonathangrishamauthor.com/cover-big-orange-monster.jpg" />
   <meta property="og:type" content="book" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Big Orange Monster Fucked Up | Jonathan Grisham" />
-  <meta name="twitter:description" content="Something is pushing through the television screens. Splatterpunk political horror at maximum severity." />
+  <meta name="twitter:description" content="The screens start sweating first. Then come the teeth. The mouths. The chanting crowds. The thing growing behind the broadcast." />
   <meta name="twitter:image" content="https://jonathangrishamauthor.com/cover-big-orange-monster.jpg" />
   <meta property="og:url" content="https://jonathangrishamauthor.com/books/the-big-orange-monster-fucked-up" />
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
     "inLanguage": "en",
     "datePublished": "2026-06-15",
     "genre": "Extreme Horror",
-    "description": "Something is pushing through the television screens. Splatterpunk political horror at maximum severity.",
+    "description": "The screens start sweating first. Then come the teeth. The mouths. The chanting crowds. The thing growing behind the broadcast.",
     "image": "https://jonathangrishamauthor.com/cover-big-orange-monster.jpg",
     "url": "https://jonathangrishamauthor.com/books/the-big-orange-monster-fucked-up",
     "workExample": {"@type": "Audiobook", "name": "The Big Orange Monster Fucked Up", "bookFormat": "https://schema.org/AudiobookFormat", "duration": "PT5H18M", "datePublished": "2026-07-15", "url": "https://www.audible.com/pd/The-Big-Orange-Monster-Fucked-Up-Audiobook/B0H8ZHRTYB", "inLanguage": "en", "author": {"@id": "https://jonathangrishamauthor.com/#author"}, "readBy": {"@type": "Person", "name": "Ji Ji"}},
@@ -50,304 +50,55 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" />
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../book-effects.css" />
-  <script src="../book-effects.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Archivo:ital,wght@0,400;0,700;1,400&amp;display=swap" />
+  <link rel="stylesheet" href="/book.css" />
   <style>
-    :root {
-      --om-bg:    #070301;
-      --om-panel: #0e0500;
-      --om-bdr:   rgba(192,72,0,0.22);
-      --om-orange:#bf5000;
-      --om-hot:   #e07010;
-      --om-red:   #6b0000;
-      --om-blue:  #001028;
-      --om-text:  #d4c0a8;
-      --om-muted: #7a6050;
-    }
-    body {
-      background-color: var(--om-bg);
-      background-image: repeating-linear-gradient(0deg,transparent 0,transparent 2px,rgba(255,100,0,0.012) 2px,rgba(255,100,0,0.012) 4px);
-    }
-    body::after {
-      content:'';position:fixed;inset:0;
-      background:repeating-linear-gradient(0deg,rgba(0,0,0,0.07) 0,rgba(0,0,0,0.07) 1px,transparent 1px,transparent 3px);
-      pointer-events:none;z-index:9998;
-    }
-    @keyframes glitch-clip {
-      0%,82%,100%{clip-path:none;transform:translate(0)}
-      83%{clip-path:polygon(0 15%,100% 15%,100% 35%,0 35%);transform:translate(-3px,0)}
-      85%{clip-path:polygon(0 55%,100% 55%,100% 75%,0 75%);transform:translate(3px,0)}
-      87%{clip-path:none;transform:translate(0)}
-    }
-    @keyframes ghost-a {
-      0%,83%,87%,100%{opacity:0}
-      84%,86%{opacity:1;transform:translate(-4px,1px)}
-    }
-    @keyframes ghost-b {
-      0%,84%,88%,100%{opacity:0}
-      85%,87%{opacity:1;transform:translate(4px,-1px)}
-    }
-    @keyframes flicker {
-      0%,100%{opacity:1}96%{opacity:.97}97%{opacity:.93}98%{opacity:1}
-    }
-    @keyframes sig-pulse {
-      0%,100%{box-shadow:0 0 0 0 rgba(192,80,0,0)}
-      50%{box-shadow:0 0 14px 2px rgba(192,80,0,0.22)}
-    }
-    .om-title{position:relative;color:var(--om-hot);animation:glitch-clip 9s infinite,flicker 5s infinite}
-    .om-title::before{content:attr(data-text);position:absolute;inset:0;color:#00aaff;animation:ghost-a 9s infinite;pointer-events:none}
-    .om-title::after{content:attr(data-text);position:absolute;inset:0;color:#e07010;animation:ghost-b 9s infinite;pointer-events:none}
-    .om-stripe{height:5px;background:repeating-linear-gradient(90deg,var(--om-red) 0,var(--om-red) 28px,#0e0500 28px,#0e0500 32px,var(--om-blue) 32px,var(--om-blue) 60px,#0e0500 60px,#0e0500 64px);opacity:.5;margin:1.4rem 0;border-radius:1px}
-    .book-page-title{color:var(--om-hot)}.label{color:var(--om-orange)}.bleeder{border-color:rgba(192,72,0,.3)}
-    .btn-blood{background:var(--om-orange);border-color:var(--om-hot);color:#fff}.btn-blood:hover{background:var(--om-hot)}
-    .mark.lit{background:var(--om-hot);box-shadow:0 0 6px var(--om-orange)}.tag{border-color:var(--om-bdr)}
-    .book-page-synopsis h2,.themes-block h2{color:var(--om-hot)}
-    /* DEAD SIGNAL BLOCK */
-    .bcast{margin-top:2.5rem;border:1px solid var(--om-bdr);border-left:3px solid var(--om-orange);background:rgba(14,5,0,.95);padding:1.4rem 1.6rem 1.6rem;border-radius:3px;position:relative;overflow:hidden;animation:sig-pulse 4s infinite}
-    .bcast::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(192,72,0,.03) 3px,rgba(192,72,0,.03) 4px);pointer-events:none}
-    .bcast-eye{font-family:'Special Elite',monospace;font-size:.56rem;letter-spacing:.32em;color:var(--om-orange);text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
-    .rec{width:7px;height:7px;background:#444;border-radius:50%;flex-shrink:0}
-    .bcast-name{font-family:'Special Elite',monospace;font-size:.8rem;color:var(--om-text);letter-spacing:.06em;margin-bottom:.6rem}
-    .bcast-static{font-family:'Special Elite',monospace;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--om-muted);opacity:.55;line-height:2;border-top:1px solid rgba(192,72,0,.12);padding-top:.9rem;margin-top:.2rem}
-    .bcast-note{font-family:'Special Elite',monospace;font-size:.55rem;letter-spacing:.09em;color:var(--om-muted);margin-top:.9rem;opacity:.65}
-    /* ACCORDION */
-    .cw-wrap{margin-top:1.6rem;border:1px solid var(--om-bdr);border-radius:3px;overflow:hidden}
-    .cw-btn{width:100%;background:rgba(14,5,0,.9);border:none;padding:.85rem 1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:'Special Elite',monospace;font-size:.6rem;letter-spacing:.24em;color:var(--om-orange);text-transform:uppercase;text-align:left;transition:background .2s}
-    .cw-btn:hover{background:rgba(192,72,0,.07)}
-    .cw-arr{transition:transform .3s;color:var(--om-muted);font-style:normal}
-    .cw-btn[aria-expanded="true"] .cw-arr{transform:rotate(180deg)}
-    .cw-body{max-height:0;overflow:hidden;transition:max-height .35s ease;background:rgba(7,3,1,.98)}
-    .cw-body.open{max-height:300px}
-    .cw-inner{padding:.9rem 1.1rem 1.2rem;display:flex;flex-wrap:wrap;gap:.42rem}
-    .cw-tag{font-family:'Special Elite',monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--om-muted);border:1px solid rgba(192,72,0,.18);padding:.24rem .6rem;border-radius:2px;background:rgba(0,0,0,.4)}
-    /* REACTIONS */
-    .react-wrap{margin-top:2.5rem}
-    .react-wrap h2{font-family:'Special Elite',monospace;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--om-orange);margin-bottom:1.1rem}
-    .react-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-    @media(max-width:600px){.react-grid{grid-template-columns:1fr}}
-    .r-card{background:rgba(14,5,0,.8);border:1px solid rgba(192,72,0,.14);border-left:2px solid var(--om-orange);padding:1rem 1.1rem;border-radius:2px}
-    .r-q{font-family:'IM Fell English',serif;font-style:italic;font-size:.9rem;line-height:1.55;color:var(--om-text);margin-bottom:.5rem}
-    .r-src{font-family:'Special Elite',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--om-muted)}
-    /* SIGNED FORM */
-    .sf-wrap{margin-top:3rem;border:1px solid rgba(192,72,0,.28);border-top:3px solid var(--om-orange);background:rgba(10,3,0,.98);padding:2rem;border-radius:3px;position:relative}
-    .sf-wrap::before{content:'TRANSMISSION // ORDER FORM';font-family:'Special Elite',monospace;font-size:.5rem;letter-spacing:.28em;color:var(--om-orange);position:absolute;top:-.62rem;left:1.2rem;background:var(--om-bg);padding:0 .5rem}
-    .sf-wrap h2{font-family:'Special Elite',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--om-text);margin-bottom:.35rem}
-    .sf-desc{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--om-muted);margin-bottom:1.5rem;line-height:1.55}
-    .sf-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
-    @media(max-width:560px){.sf-row{grid-template-columns:1fr}}
-    .sf-grp{display:flex;flex-direction:column;gap:.3rem}
-    .sf-grp.full{grid-column:1/-1}
-    .sf-lbl{font-family:'Special Elite',monospace;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--om-muted)}
-    .sf-in,.sf-ta,.sf-sel{background:rgba(0,0,0,.7);border:1px solid rgba(192,72,0,.2);border-radius:2px;padding:.56rem .78rem;color:var(--om-text);font-family:'Special Elite',monospace;font-size:.77rem;outline:none;transition:border-color .15s,background .15s;width:100%;box-sizing:border-box}
-    .sf-in:focus,.sf-ta:focus,.sf-sel:focus{border-color:var(--om-orange);background:rgba(192,72,0,.04)}
-    .sf-ta{resize:vertical;min-height:68px}
-    .sf-sub{margin-top:1.1rem;width:100%;background:var(--om-orange);border:1px solid var(--om-hot);color:#fff;font-family:'Special Elite',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;padding:.88rem 2rem;cursor:pointer;border-radius:2px;transition:background .15s}
-    .sf-sub:hover{background:var(--om-hot)}
-    .sf-note{font-family:'Special Elite',monospace;font-size:.53rem;letter-spacing:.09em;color:var(--om-muted);margin-top:.7rem;opacity:.7;line-height:1.6}
+:root{--bg:#070a12;--front:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 2px,transparent 2px 4px),radial-gradient(ellipse at 72% 46%,#a8380f,#3a130a 42%,#070a12 76%);--ink:#ffe6d0;--dim:#c79a80;--accent:#f0541f;--btn:#ff8a1f;--btn-ink:#1c0a02;--line:#2a1a17;--edge:#ff8a1f;--facts:#f0c9ac;--display:'Alfa Slab One';--body:'Archivo';--title:#ff6a2b;--size:clamp(2.6rem,5.4vw,4.6rem)}
+h1{text-transform:uppercase;text-shadow:0 0 24px rgba(255,80,20,.5)}.drip{display:block;width:100%;height:110px;margin-top:-1px}.inside{padding-top:36px}.more h2{text-transform:uppercase}
+@media(max-width:820px){.drip{height:64px}}
   </style>
 </head>
-<body data-book-effect="orangeGooSignal" data-effect-accent="#f97316">
-
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a href="/" style="text-decoration:none;">
-        <div class="brand-wrap">
-          <div class="brand-name">Jonathan Grisham</div>
-          <span class="brand-sub">East Tennessee</span>
-        </div>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="/books">Books</a>
-        <a href="/about">About</a>
-        <a href="/shop">Shop</a>
-        <a href="/#signed">Contact</a>
-      </nav>
-    </div>
+<body class="flip">
+  <header class="wrap top">
+    <a class="name" href="/">Jonathan Grisham</a>
+    <nav aria-label="Main navigation"><a href="/books">Books</a><a href="/about">About</a><a href="/shop">Shop</a><a href="/#signed">Contact</a></nav>
   </header>
 
   <main>
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span>/</span>
-        <a href="/books">Books</a><span>/</span>
-        The Big Orange Monster Fucked Up
-      </nav>
-
-      <div class="book-page-grid">
-        <aside class="book-page-cover">
-          <img src="/cover-big-orange-monster.jpg" alt="The Big Orange Monster Fucked Up by Jonathan Grisham, Satirical Splatterpunk" width="340" height="510" />
-          <div class="book-page-meta" style="margin-top:1.2rem;">
-            <div class="meta-row"><span class="meta-key">Author</span><span class="meta-val">Jonathan Grisham</span></div>
-            <div class="meta-row"><span class="meta-key">Genre</span><span class="meta-val">Extreme Horror / Satire</span></div>
-            <div class="meta-row"><span class="meta-key">Format</span><span class="meta-val">eBook / Paperback</span></div>
-            <div class="meta-row"><span class="meta-key">Published</span><span class="meta-val">June 15, 2026</span></div>
-            <div class="meta-row"><span class="meta-key">Cover Art</span><span class="meta-val">Ruth Anna Evans</span></div>
-
-          </div>
-          <div class="severity-row" style="margin-top:1rem;">
-            <span class="severity-label">Content Severity</span>
-            <div class="severity-marks" role="img" aria-label="Severity 4 of 4">
-              <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span>
-            </div>
-          </div>
-          <div class="buy-stack">
-            <a class="btn btn-blood" href="https://www.amazon.com/dp/B0GX2V65RZ?&linkCode=ll2&tag=220500b-20&linkId=9c6c5071afc3912fe1018d316d2365a6&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Read Now</a>
-            <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0H1Q4572F?&linkCode=ll2&tag=220500b-20&linkId=b4c11930b2720824d275ee23dc2e12cb&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Paperback · $14.99</a>
-            <span class="ku-note">Available now on Kindle Unlimited</span>
-            <a class="btn btn-ghost" href="https://www.audible.com/pd/The-Big-Orange-Monster-Fucked-Up-Audiobook/B0H8ZHRTYB" target="_blank" rel="noreferrer">Audiobook on Audible</a>
-            <span class="ku-note">5 hrs 18 mins, read by Ji Ji</span>
-            <a class="btn btn-ghost" href="#signed-copy">Request Signed Copy</a>
-          </div>
-          <div class="cw-wrap">
-            <button class="cw-btn" aria-expanded="false" aria-controls="cw-om"
-              onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');document.getElementById('cw-om').classList.toggle('open')">
-              <span>// Content Warnings</span>
-              <em class="cw-arr">&#9660;</em>
-            </button>
-            <div class="cw-body" id="cw-om" role="region">
-              <div class="cw-inner">
-                <span class="cw-tag">Body Horror</span><span class="cw-tag">Grotesque Transformation</span>
-                <span class="cw-tag">Sexual Violence</span><span class="cw-tag">Child Abuse</span>
-                <span class="cw-tag">Gore &amp; Mutilation</span><span class="cw-tag">Humiliation</span>
-                <span class="cw-tag">Political Violence</span><span class="cw-tag">Mass Casualty Events</span>
-                <span class="cw-tag">Institutional Corruption</span><span class="cw-tag">Suicide / Self-Harm</span>
-              </div>
-            </div>
-          </div>
-          <p class="cover-credit">Cover by <a href="https://www.ruthannaevans.com/" target="_blank" rel="noreferrer">Ruth Anna Evans</a></p>
-          <p class="cover-credit">Reviews on <a href="https://www.goodreads.com/book/show/252148900-the-big-orange-monster-fucked-up" target="_blank" rel="noreferrer">Goodreads</a></p>
-        </aside>
-
-        <article>
-          <span class="label">Satirical Splatterpunk &bull; Political Horror &bull; Maximum Severity</span>
-          <h1 class="book-page-title om-title" data-text="The Big Orange Monster Fucked Up">The Big Orange Monster Fucked Up</h1>
-          <p class="book-page-byline">By Jonathan Grisham</p>
-          <div class="om-stripe"></div>
-
-          <div class="book-page-synopsis">
-            <h2>About the Book</h2>
-            <p>Gas station. Two in the morning. Three screens on at once, all the same face. The Monster was talking about strength the way he always talked about strength: the particular way a man says the name of a woman he's never met but has thought about at length. The word <em>lesson</em> came out of his mouth wet. The word <em>betrayal</em> and the light above the chip aisle blinked once. The word <em>domination</em> and a woman in the parking lot honked twice for no reason she could have named. Then the ticker at the bottom of the screen slowed. Stopped. Began running backward, each letter unforming itself as it went.</p>
-            <p>Something orange came through the glass, and not from behind the building. From behind the screen. Rook Mercer touched the residue it left smeared across the register face. Grease. Still warm. It smelled like the sample strip inside a cologne ad, the kind stapled so thick into the page you have to tear the magazine to get it off.</p>
-            <p>America has been watching the Monster long enough that the Monster has learned how to watch back. How to come through. <em>The Big Orange Monster Fucked Up</em> follows the contamination across a country where the broadcast has become physical and the rot has a body and the body is hungry and the hunger is not a metaphor. The transformation doesn't happen to bad people. It happens in churches, at county fairs, on the highway, in the megastore at noon. It happens to people who said they were paying attention. It happens anyway.</p>
-            <p>Each chapter title is an address: <em>The Church with the Bleeding Ceiling. The Fairground Butchering. Highway of Teeth.</em> These are not figures of speech. Cover by Ruth Anna Evans. Content warnings are not decorative.</p>
-          </div>
-
-          <div class="bcast">
-            <div class="bcast-eye"><span class="rec"></span>Signal Lost &bull; Ambient Broadcast</div>
-            <div class="bcast-name">"The Mouth Is Still Open" &bull; Ambient Track</div>
-            <div class="bcast-static">
-              // No Carrier // Transmission Ended // Dead Air //
-            </div>
-            <p class="bcast-note">Ambient track composed for the book. Coming soon.</p>
-          </div>
-
-          <div class="themes-block" style="margin-top:2rem;">
-            <h2>Themes</h2>
-            <div class="tag-list">
-              <span class="tag">Splatterpunk</span><span class="tag">Political Horror</span>
-              <span class="tag">Body Horror</span><span class="tag">Authoritarianism</span>
-              <span class="tag">Media Corruption</span><span class="tag">American Gothic</span>
-              <span class="tag">Satire</span><span class="tag">Maximum Severity</span>
-            </div>
-          </div>
-
-          <div class="book-page-synopsis" style="margin-top:2.5rem;">
-            <h2>Chapter List</h2>
-            <p style="font-family:'Special Elite',monospace;font-size:.77rem;letter-spacing:.1em;color:var(--om-muted);line-height:2.1;text-transform:uppercase;">
-              The Monster Gets Bored &bull; The Punch for Ratings &bull; Sprouting Consequences &bull; The Church with the Bleeding Ceiling &bull; Highway of Teeth &bull; The Megamart &bull; The Rest Stop Wall &bull; The Farmhouse &bull; The Fairground Butchering &bull; Crawl to the Hill &bull; Shut His Mouth &bull; The Smile in the Window
-            </p>
-          </div>
-
-          <div class="react-wrap">
-            <h2>Reader Reactions</h2>
-            <div class="react-grid">
-              <div class="r-card">
-                <p class="r-q">"I read this in one sitting. I don't know what I expected but it wasn't that. I don't think anything could have prepared me for that."</p>
-                <span class="r-src">Amazon Review</span>
-              </div>
-              <div class="r-card">
-                <p class="r-q">"Made me genuinely angry and genuinely sick in the same chapter. That's not something I've experienced before."</p>
-                <span class="r-src">Kindle Unlimited Reader</span>
-              </div>
-              <div class="r-card">
-                <p class="r-q">"The Farmhouse chapter. I closed the book. I came back. I finished it. I'm still thinking about The Farmhouse chapter."</p>
-                <span class="r-src">Reader Reaction</span>
-              </div>
-              <div class="r-card">
-                <p class="r-q">"Grisham writes political horror the way it should be written. Not as metaphor. As an autopsy."</p>
-                <span class="r-src">Goodreads</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="sf-wrap" id="signed-copy">
-            <h2>Order a Signed Copy</h2>
-            <p class="sf-desc">Signed paperback, shipped direct. Personalized inscription available. Allow two to three weeks for processing and delivery.</p>
-            <a class="btn btn-blood" href="/#signed">Order a Signed Copy</a>
-            <p class="sf-note">Opens in a new tab. Jonathan responds within 48 hours with payment info and shipping estimate.</p>
-          </div>
-        </article>
+    <section class="front">
+      <div class="wrap">
+        <img class="cover" src="/cover-big-orange-monster.jpg" width="800" height="1234" alt="The Big Orange Monster Fucked Up cover: a television with a drooling mouth full of teeth" />
+        <div class="text">
+          <h1>The Big Orange Monster Fucked Up</h1>
+          <p class="hook">The screens start sweating first. Then come the teeth. The mouths. The chanting crowds. The thing growing behind the broadcast.</p>
+          <div class="buys"><a class="buy" href="https://www.amazon.com/dp/B0GX2V65RZ?&linkCode=ll2&tag=220500b-20&linkId=9c6c5071afc3912fe1018d316d2365a6&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Buy the eBook</a><a class="alt" href="https://www.amazon.com/dp/B0H1Q4572F?&linkCode=ll2&tag=220500b-20&linkId=b4c11930b2720824d275ee23dc2e12cb&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Paperback</a><a class="alt" href="https://www.audible.com/pd/The-Big-Orange-Monster-Fucked-Up-Audiobook/B0H8ZHRTYB" target="_blank" rel="noreferrer">Audiobook</a><a class="alt" href="/#signed">Signed copy</a></div>
+          <p class="facts">June 15, 2026. 140 pages. On Kindle Unlimited. Audiobook 5 hrs 18 mins read by Ji Ji.</p>
+        </div>
       </div>
+    </section>
+    <svg class="drip" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#e2451b" d="M0 0H1200V14Q1180 14 1174 30T1150 52T1128 24Q1120 12 1090 14Q1060 16 1052 60T1024 96T996 56Q990 14 950 14Q900 14 888 34T860 46T838 28Q826 12 780 14Q742 16 736 70T706 114T676 66Q670 14 620 14Q570 14 560 40T534 58T510 34Q500 12 450 14Q408 16 400 52T372 84T346 48Q338 14 290 14Q246 14 236 34T210 48T188 28Q176 12 130 14Q98 14 90 44T66 70T42 40Q34 12 0 14Z"/></svg>
+    <section class="inside">
+      <p>When a living signal begins spreading through televisions, phones, speakers, and livestreams across America, people stop belonging to themselves. Language mutates. Bodies change. Worship becomes infection.</p>
+      <p>Gas station clerk Rook Mercer joins a wounded paramedic, a musician building a broken counter-signal, and a boy who can hear the broadcast moving beneath the world. Together they head toward the source of the outbreak: a smiling creature hidden inside the signal, learning how to crawl out of every screen in the country.</p>
+      <p>As the infection spreads through churches, highways, megastores, fairgrounds, and desperate crowds hungry to belong to something bigger than themselves, the survivors discover the horrifying truth: the Monster does not force people to surrender. It gives them exactly what they already wanted.</p>
+      <p class="small">Cover by <a href="https://www.ruthannaevans.com/" target="_blank" rel="noreferrer">Ruth Anna Evans</a>. Reviews on <a href="https://www.goodreads.com/book/show/252148900-the-big-orange-monster-fucked-up" target="_blank" rel="noreferrer">Goodreads</a>.</p>
+    </section>
 
-      <section class="section">
-        <div style="margin-bottom:1.8rem;">
-          <span class="label">More from Jonathan Grisham</span>
-          <hr class="bleeder" />
-          <h2 class="h-section" style="font-size:1.9rem;">Also Available</h2>
-        </div>
-        <div class="related-grid">
-          <a href="/books/kept-warm-for-the-mountain" class="related-card"><img src="/cover-kept-warm.png" alt="" loading="lazy" /><span>Kept Warm for the Mountain</span></a>
-          <a href="/books/my-baby" class="related-card"><img src="/cover-my-baby.jpg" alt="" loading="lazy" /><span>My Baby</span></a>
-          <a href="/books/angels" class="related-card"><img src="/cover-angels.jpg" alt="" loading="lazy" /><span>Angels</span></a>
-          <a href="/books/growing-up-independent-baptist" class="related-card"><img src="/cover-growing-up.jpg" alt="" loading="lazy" /><span>Growing Up Independent Baptist</span></a>
-                  <a href="/books/spur" class="related-card"><img src="/cover-spur.jpg" alt="" loading="lazy" /><span>SPUR</span></a>
-        
-          <a href="/books/when-obedience-becomes-harm" class="related-card"><img src="/cover-when-obedience-becomes-harm.jpg" alt="" loading="lazy" /><span>When Obedience Becomes Harm</span></a>
-          <a href="/books/the-christian-home-industry" class="related-card"><img src="/cover-christian-home-industry.jpg" alt="" loading="lazy" /><span>The Christian Home Industry</span></a>
-          <a href="/books/wardens-of-the-hollow" class="related-card"><img src="/cover-wardens-of-the-hollow.jpg" alt="" loading="lazy" /><span>Wardens of the Hollow</span></a>
-          <a href="/books/the-devil-finds-a-home" class="related-card"><img src="/cover-devil.jpg" alt="" loading="lazy" /><span>The Devil Finds a Home</span></a>
-          <a href="/books/one-more-verse" class="related-card"><img src="/cover-one-more-verse.jpg" alt="" loading="lazy" /><span>One More Verse</span></a>
-          <a href="/books/rented-pretty" class="related-card"><img src="/cover-rented-pretty.jpg" alt="" loading="lazy" /><span>Rented Pretty</span></a>
-          <a href="/books/bear-with-me" class="related-card"><img src="/cover-bear-with-me.jpg" alt="" loading="lazy" /><span>Bear With Me</span></a>
-          <a href="/books/dead-kids-dont-get-care-packages" class="related-card"><img src="/cover-dead-kids.jpg" alt="" loading="lazy" /><span>Dead Kids Don&rsquo;t Get Care Packages</span></a>
-        </div>
-      </section>
-    </div>
+    <section class="more"><div class="wrap">
+      <h2>More books</h2>
+      <div class="related-grid">
+      <a href="/books/rented-pretty"><img src="/cover-rented-pretty.jpg" width="800" height="1288" alt="Rented Pretty" loading="lazy" /></a>
+      <a href="/books/bear-with-me"><img src="/cover-bear-with-me.jpg" width="800" height="1194" alt="Bear With Me" loading="lazy" /></a>
+      <a href="/books/dead-kids-dont-get-care-packages"><img src="/cover-dead-kids.jpg" width="800" height="1201" alt="Dead Kids Don't Get Care Packages" loading="lazy" /></a>
+      <a href="/books/wardens-of-the-hollow"><img src="/cover-wardens-of-the-hollow.jpg" width="625" height="1000" alt="Wardens of the Hollow" loading="lazy" /></a>
+      </div>
+      <p class="all"><a href="/books">All books</a></p>
+    </div></section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <div class="brand-name">Jonathan Grisham</div>
-          <div class="brand-sub">East Tennessee</div>
-        </div>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="/books">Books</a>
-          <a href="/about">About</a>
-          <a href="/shop">Shop</a>
-          <a href="/#signed">Contact</a>
-          <a href="/appalachian-horror">Appalachian Horror</a>
-          <a href="/religious-trauma-books">Religious Trauma Books</a>
-          <a href="/press">Press</a>
-          <a href="/newsletter">Newsletter</a>
-          <a href="https://www.amazon.com/stores/author/B07Y2FLK1D" target="_blank" rel="noreferrer">Amazon</a>
-          <a href="https://www.goodreads.com/author/show/21208133.Jonathan_Grisham" target="_blank" rel="noreferrer">Goodreads</a>
-          <a href="https://www.facebook.com/jonathangrishamauthor" target="_blank" rel="noreferrer">Facebook</a>
-        </nav>
-      </div>
-      <div class="footer-legal">
-        <span>&copy; <span id="yr">2025</span> Jonathan Grisham. All rights reserved.</span>
-        <a href="/privacy">Privacy Policy</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-  </script>
-  <!-- analytics: configure CF_WEB_ANALYTICS_TOKEN in dashboard to enable -->
+  <footer class="foot"><div class="wrap">
+    <nav aria-label="Footer navigation"><a href="/books">Books</a><a href="/about">About</a><a href="/shop">Shop</a><a href="/#signed">Contact</a><a href="/appalachian-horror">Appalachian Horror</a><a href="/religious-trauma-books">Religious Trauma Books</a><a href="/press">Press</a><a href="/newsletter">Newsletter</a><a href="https://www.amazon.com/stores/author/B07Y2FLK1D" target="_blank" rel="noreferrer">Amazon</a><a href="https://www.goodreads.com/author/show/21208133.Jonathan_Grisham" target="_blank" rel="noreferrer">Goodreads</a><a href="https://www.facebook.com/jonathangrishamauthor" target="_blank" rel="noreferrer">Facebook</a></nav>
+    <p>&copy; 2025&ndash;2026 Jonathan Grisham. All rights reserved. <a href="/privacy">Privacy Policy</a></p>
+  </div></footer>
 </body>
 </html>

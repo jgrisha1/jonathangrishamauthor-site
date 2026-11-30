@@ -243,42 +243,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Special+Elite&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .severity-key {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      margin-bottom: 2.5rem;
-      padding: 1.1rem 1.4rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-    .sk-entry {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .sk-marks {
-      display: flex;
-      gap: 3px;
-    }
-    .sk-marks .mark {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid rgba(160,50,30,0.5);
-      background: transparent;
-    }
-    .sk-marks .mark.lit {
-      background: var(--blood);
-      border-color: var(--blood);
-    }
-    .sk-label {
-      font-family: 'Special Elite', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ash);
-    }
     .filter-bar {
       display: flex;
       gap: 0.5rem;
@@ -287,8 +251,8 @@
     }
     .filter-btn {
       font-family: 'Special Elite', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 0.4rem 0.9rem;
       border: 1px solid rgba(255,255,255,0.15);
@@ -302,41 +266,6 @@
       border-color: var(--blood);
       color: var(--text);
     }
-    .books-grid[hidden], .featured-section[hidden] { display: none; }
-    .reading-order {
-      margin-top: 4rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .order-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      margin-top: 1.5rem;
-      max-width: 680px;
-    }
-    .order-step {
-      display: flex;
-      gap: 1rem;
-      align-items: baseline;
-    }
-    .order-num {
-      font-family: 'Special Elite', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      color: var(--blood);
-      text-transform: uppercase;
-      flex-shrink: 0;
-      width: 3rem;
-    }
-    .order-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .order-text em { color: var(--ash); font-style: italic; }
-    .order-text a { color: var(--blood); text-decoration: underline; text-underline-offset: 3px; }
     .featured-section {
       scroll-margin-top: 80px;
       margin-top: 4rem;
@@ -369,15 +298,15 @@
     }
     .featured-card-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
+      font-size: 1.2rem;
       font-weight: 600;
       color: var(--text);
       line-height: 1.3;
     }
     .featured-card-meta {
       font-family: 'Special Elite', monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ash);
     }
@@ -385,13 +314,23 @@
       display: inline-block;
       margin-top: 0.4rem;
       font-family: 'Special Elite', monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--blood);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
+    .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem 1.8rem; margin-top: 2rem; scroll-margin-top: 80px; }
+    .shelf-book img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+    .shelf-book > a:hover img { filter: brightness(1.12); }
+    .shelf-book h2, .shelf-book h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.2; margin: 0.9rem 0 0.35rem; color: var(--text); }
+    .shelf-book h2 a, .shelf-book h3 a { color: inherit; text-decoration: none; }
+    .shelf-book h2 a:hover, .shelf-book h3 a:hover { text-decoration: underline; }
+    .shelf-book p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.45; color: #cfc5b8; margin: 0; }
+    .shelf-book .shelf-status { color: var(--blood-bright); font-weight: 600; margin-top: 0.4rem; }
+    .shelf[hidden], .featured-section[hidden] { display: none; }
+    @media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.1rem; } }
   </style>
 </head>
 <body>
@@ -418,30 +357,8 @@
       <div class="container">
 
         <div style="margin-bottom:2.2rem;">
-          <span class="label">Complete Catalog</span>
-          <hr class="bleeder" />
           <h1 class="h-section">The Books</h1>
-          <p class="section-sub">Fourteen books. All in-print ebooks on Kindle Unlimited. Click Full Details for the full synopsis and content notes.</p>
-        </div>
-
-        <!-- Severity key -->
-        <div class="severity-key" aria-label="Severity scale key">
-          <div class="sk-entry">
-            <div class="sk-marks" aria-hidden="true"><span class="mark lit"></span><span class="mark"></span><span class="mark"></span><span class="mark"></span></div>
-            <span class="sk-label">1 &middot; Unsettling</span>
-          </div>
-          <div class="sk-entry">
-            <div class="sk-marks" aria-hidden="true"><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span></div>
-            <span class="sk-label">2 &middot; Disturbing</span>
-          </div>
-          <div class="sk-entry">
-            <div class="sk-marks" aria-hidden="true"><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span></div>
-            <span class="sk-label">3 &middot; Severe</span>
-          </div>
-          <div class="sk-entry">
-            <div class="sk-marks" aria-hidden="true"><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span></div>
-            <span class="sk-label">4 &middot; Maximum</span>
-          </div>
+          <p class="section-sub">Fourteen books. All in-print ebooks on Kindle Unlimited.</p>
         </div>
 
         <!-- Filter -->
@@ -452,258 +369,65 @@
           <button class="filter-btn" data-filter="nonfiction">Non-Fiction</button>
         </div>
 
-        <div class="books-grid" id="fiction">
-
-          <!-- Fiction: newest to oldest -->
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/rented-pretty" style="display:block;height:100%;"><img src="cover-rented-pretty.jpg" alt="Rented Pretty cover" width="800" height="1288" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Literary Fiction / LGBTQ+</div>
-                <h2 class="book-title">Rented Pretty</h2>
-              </div>
-              <span class="availability-tag" style="background:rgba(90,50,110,0.8);color:#e8d8f0;">Pre-Order</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 4 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span>
-              </div>
-            </div>
-            <p class="book-desc">He wasn't gay. He was rented. There was a difference, and it was the only thing he had left. A quiet, merciless descent through the economy of a body that's running out of things to sell. Adult readers only. Releasing December 15, 2026. 131 pages.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0HRLRL134/?tag=220500b-20" target="_blank" rel="noreferrer">Pre-Order</a>
-              <a class="btn btn-ghost" href="/books/rented-pretty">Full Details</a>
-            </div>
+        <div class="shelf" id="fiction">
+          <article class="shelf-book">
+            <a href="/books/rented-pretty"><img src="/cover-rented-pretty.jpg" width="800" height="1288" alt="Rented Pretty cover" loading="lazy" /></a>
+            <h2><a href="/books/rented-pretty">Rented Pretty</a></h2>
+            <p>He wasn't gay. He was rented. There was a difference, and it was the only thing he had left.</p>
+            <p class="shelf-status">Pre-order. December 15.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/bear-with-me" style="display:block;height:100%;"><img src="cover-bear-with-me.jpg" alt="Bear With Me cover" width="800" height="1194" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Extreme Horror / Dark Comedy</div>
-                <h2 class="book-title">Bear With Me</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">Wonderworld was built for children. Then the teddy bears started killing people. One is ridiculous. Ten is a problem. There are a hell of a lot more than ten. Assistant manager Brenna Bell knows exactly what she is dealing with. She just cannot stop it. 101 pages.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0HHXKY7KH/?tag=220500b-20" target="_blank" rel="noreferrer">Read Now</a>
-              <a class="btn btn-ghost" href="/books/bear-with-me">Full Details</a>
-              <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/bear-with-me"><img src="/cover-bear-with-me.jpg" width="800" height="1194" alt="Bear With Me cover" loading="lazy" /></a>
+            <h2><a href="/books/bear-with-me">Bear With Me</a></h2>
+            <p>Wonderworld was built for children. Then the teddy bears started killing people.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/dead-kids-dont-get-care-packages" style="display:block;height:100%;"><img src="cover-dead-kids.jpg" alt="Dead Kids Don't Get Care Packages cover" width="800" height="1201" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Camp Horror</div>
-                <h2 class="book-title">Dead Kids Don&rsquo;t Get Care Packages</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">Camp Ashknife closed twenty years ago. The official reason was financial. When content creators break in to film, they find care packages under the bunks, addressed to them, in handwriting from twenty years before. Every box carries evidence. Every object remembers. 179 pages.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0HG67ZMRW/?tag=220500b-20" target="_blank" rel="noreferrer">Read Now</a>
-              <a class="btn btn-ghost" href="/books/dead-kids-dont-get-care-packages">Full Details</a>
-              <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/dead-kids-dont-get-care-packages"><img src="/cover-dead-kids.jpg" width="800" height="1201" alt="Dead Kids Don&rsquo;t Get Care Packages cover" loading="lazy" /></a>
+            <h2><a href="/books/dead-kids-dont-get-care-packages">Dead Kids Don&rsquo;t Get Care Packages</a></h2>
+            <p>Every box carries evidence. Every object remembers.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/wardens-of-the-hollow" style="display:block;height:100%;"><img src="cover-wardens-of-the-hollow.jpg" alt="Wardens of the Hollow cover" width="625" height="1000" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Appalachian Horror / Body Horror</div>
-                <h2 class="book-title">Wardens of the Hollow</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">Three surveyors arrive in a Kentucky hollow with resort renderings and a clean pitch. The locals warn them about red seed. They laugh and walk into the high grass. The first itch arrives that night. Published July 15, 2026. 70 pages.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H7FJWHV6/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
-              <a class="btn btn-ghost" href="/books/wardens-of-the-hollow">Full Details</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/wardens-of-the-hollow"><img src="/cover-wardens-of-the-hollow.jpg" width="625" height="1000" alt="Wardens of the Hollow cover" loading="lazy" /></a>
+            <h2><a href="/books/wardens-of-the-hollow">Wardens of the Hollow</a></h2>
+            <p>Strip. Scrub. Use lye soap. Do it before it sets.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/the-big-orange-monster-fucked-up" style="display:block;height:100%;"><img src="cover-big-orange-monster.jpg" alt="The Big Orange Monster Fucked Up cover" width="800" height="1234" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Extreme Horror / Satire</div>
-                <h2 class="book-title">The Big Orange Monster Fucked Up</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 4 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span>
-              </div>
-            </div>
-            <p class="book-desc">Something is pushing through the television screens. It has teeth made of bottle caps and zipper pulls and the borrowed parts of things that got too close. Splatterpunk political horror at maximum severity.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0GX2V65RZ?&linkCode=ll2&tag=220500b-20&linkId=9c6c5071afc3912fe1018d316d2365a6&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Read Now</a>
-              <a class="btn btn-ghost" href="/books/the-big-orange-monster-fucked-up">Full Details</a>
-              <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/the-big-orange-monster-fucked-up"><img src="/cover-big-orange-monster.jpg" width="800" height="1234" alt="The Big Orange Monster Fucked Up cover" loading="lazy" /></a>
+            <h2><a href="/books/the-big-orange-monster-fucked-up">The Big Orange Monster Fucked Up</a></h2>
+            <p>The screens start sweating first. Then come the teeth. The mouths. The chanting crowds. The thing growing behind the broadcast.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/spur" style="display:block;height:100%;"><img src="cover-spur.jpg" alt="SPUR cover" width="800" height="1236" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Southern Gothic Horror</div>
-                <h2 class="book-title">SPUR</h2>
-              </div>
-              <span class="availability-tag" style="background:rgba(80,80,80,0.7);color:#fff;">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">Wes Rusk came home because his family said Eli was getting worse again. Nobody in the house would say what "worse" meant anymore. By the time the house burns, it's too late to pretend Eli is the only thing rotting.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H2ZFPC94?&linkCode=ll2&tag=220500b-20&linkId=c585374888d4f462cab5c2abedb09521&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Read Now</a>
-              <a class="btn btn-ghost" href="/books/spur">Full Details</a>
-              <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/spur"><img src="/cover-spur.jpg" width="800" height="1236" alt="SPUR cover" loading="lazy" /></a>
+            <h2><a href="/books/spur">SPUR</a></h2>
+            <p>Wes Rusk came home because his family said Eli was getting worse again.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/kept-warm-for-the-mountain" style="display:block;height:100%;"><img src="cover-kept-warm.png" alt="Kept Warm for the Mountain cover" width="311" height="500" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Appalachian Body Horror</div>
-                <h2 class="book-title">Kept Warm for the Mountain</h2>
-              </div>
-              <span class="availability-tag">Available</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">The house already has a name for you, worked into the grain of the wood under layers of other names. Something about the structure knows you are there, knows what you carry in, and has been patient about it for longer than you have been alive.</p>
-            <div class="book-actions">
-              <a class="btn btn-blood" href="https://www.amazon.com/dp/B0GX7LYMM5?tag=220500b-20" target="_blank" rel="noreferrer">Read Now</a>
-              <a class="btn btn-ghost" href="/books/kept-warm-for-the-mountain">Full Details</a>
-              <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/kept-warm-for-the-mountain"><img src="/cover-kept-warm.png" width="311" height="500" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
+            <h2><a href="/books/kept-warm-for-the-mountain">Kept Warm for the Mountain</a></h2>
+            <p>A house can be broken. A house can be hungry.</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/my-baby" style="display:block;height:100%;"><img src="cover-my-baby.jpg" alt="My Baby cover" width="700" height="1117" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Medical Horror</div>
-                <h2 class="book-title">My Baby</h2>
-              </div>
-              <span class="availability-tag" style="background:rgba(80,80,80,0.7);color:#fff;">Out of Print</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 4 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span>
-              </div>
-            </div>
-            <p class="book-desc">Abigail wants a child. That want is not metaphor. It is a physical thing with teeth. When medicine runs out of options, she finds options medicine does not have names for yet. This is the harshest title in the catalog. Read the warnings first.</p>
-            <div class="book-actions">
-              <a class="btn btn-ghost" href="/books/my-baby">Full Details</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/my-baby"><img src="/cover-my-baby.jpg" width="700" height="1117" alt="My Baby cover" loading="lazy" /></a>
+            <h2><a href="/books/my-baby">My Baby</a></h2>
+            <p>Obsessed with having her own child, Abigail sets off on an experimental journey into dark horrors.</p>
+            <p class="shelf-status">Out of print</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/the-devil-finds-a-home" style="display:block;height:100%;"><img src="cover-devil.jpg" alt="The Devil Finds a Home cover" width="800" height="1273" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Short Story</div>
-                <h2 class="book-title">The Devil Finds a Home</h2>
-              </div>
-              <span class="availability-tag" style="background:rgba(80,80,80,0.7);color:#fff;">Out of Print</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">A debut short story tells you something about who you are dealing with. A man's grandfather goes missing, and what comes back in his place is not grief exactly. Something older uses grief as a door.</p>
-            <div class="book-actions">
-              <a class="btn btn-ghost" href="/books/the-devil-finds-a-home">Full Details</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/the-devil-finds-a-home"><img src="/cover-devil.jpg" width="800" height="1273" alt="The Devil Finds a Home cover" loading="lazy" /></a>
+            <h2><a href="/books/the-devil-finds-a-home">The Devil Finds a Home</a></h2>
+            <p>A man wrestles with his inner darkness after his grandfather goes missing.</p>
+            <p class="shelf-status">Out of print</p>
           </article>
-
-          <article class="book-card" data-genre="fiction">
-            <div class="book-cover-wrap">
-              <a href="/books/angels" style="display:block;height:100%;"><img src="cover-angels.jpg" alt="Angels cover" width="800" height="1277" loading="lazy" /></a>
-            </div>
-            <div class="book-card-top">
-              <div>
-                <div class="book-genre">Occult Horror</div>
-                <h2 class="book-title">Angels</h2>
-              </div>
-              <span class="availability-tag" style="background:rgba(80,80,80,0.7);color:#fff;">Out of Print</span>
-            </div>
-            <div class="severity-row">
-              <span class="severity-label">Severity</span>
-              <div class="severity-marks" role="img" aria-label="Severity 3 of 4">
-                <span class="mark lit"></span><span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span>
-              </div>
-            </div>
-            <p class="book-desc">Timothy wants to look at one. Not a demon, everyone knows how to find those. An actual angel. Nobody who tried came back in a state to write anything down. Occult horror in the vein of early Barker.</p>
-            <div class="book-actions">
-              <a class="btn btn-ghost" href="/books/angels">Full Details</a>
-            </div>
+          <article class="shelf-book">
+            <a href="/books/angels"><img src="/cover-angels.jpg" width="800" height="1277" alt="Angels cover" loading="lazy" /></a>
+            <h2><a href="/books/angels">Angels</a></h2>
+            <p>A desperate man will stop at nothing to speak with an angel.</p>
+            <p class="shelf-status">Out of print</p>
           </article>
-
         </div>
 
         <!-- Featured in -->
         <div class="featured-section" id="anthologies">
-          <span class="label">Anthology Appearances</span>
-          <hr class="bleeder" />
           <h2 class="h-section">Featured In</h2>
           <div class="featured-grid">
 
@@ -760,119 +484,29 @@
           </div>
         </div>
 
-        <!-- Non-Fiction: newest to oldest -->
         <div class="featured-section" id="nonfiction">
-          <span class="label">Religious Trauma</span>
-          <hr class="bleeder" />
           <h2 class="h-section">Non-Fiction</h2>
-          <div class="books-grid" style="margin-top:2rem;">
-
-            <article class="book-card" data-genre="nonfiction">
-              <div class="book-cover-wrap">
-                <a href="/books/one-more-verse" style="display:block;height:100%;"><img src="cover-one-more-verse.jpg" alt="One More Verse cover" width="800" height="1200" loading="lazy" /></a>
-              </div>
-              <div class="book-card-top">
-                <div>
-                  <div class="book-genre">Theological Criticism</div>
-                  <h2 class="book-title">One More Verse</h2>
-                </div>
-                <span class="availability-tag">Available</span>
-              </div>
-              <p class="book-desc">For generations of Independent Fundamental Baptists, the altar call was where faith became visible. Jonathan Grisham grew up under those invitations. He asks where they came from, what they were built to do, and whether Scripture requires them. Published November 21, 2026. 151 pages.</p>
-              <div class="book-actions">
-                <a class="btn btn-blood" href="https://www.amazon.com/dp/B0HSK215QB/?tag=220500b-20" target="_blank" rel="noreferrer">Read $2.99</a>
-                <a class="btn btn-ghost" href="/books/one-more-verse">Full Details</a>
-              </div>
+          <div class="shelf">
+            <article class="shelf-book">
+              <a href="/books/one-more-verse"><img src="/cover-one-more-verse.jpg" width="800" height="1200" alt="One More Verse cover" loading="lazy" /></a>
+              <h2><a href="/books/one-more-verse">One More Verse</a></h2>
+              <p>&ldquo;Just as I Am,&rdquo; verse after verse.</p>
             </article>
-
-            <article class="book-card" data-genre="nonfiction">
-              <div class="book-cover-wrap">
-                <a href="/books/the-christian-home-industry" style="display:block;height:100%;"><img src="cover-christian-home-industry.jpg" alt="The Christian Home Industry cover" width="1242" height="1999" loading="lazy" /></a>
-              </div>
-              <div class="book-card-top">
-                <div>
-                  <div class="book-genre">Theological Criticism</div>
-                  <h2 class="book-title">The Christian Home Industry</h2>
-                </div>
-                <span class="availability-tag">Available</span>
-              </div>
-              <div class="severity-row">
-                <span class="severity-label">Severity</span>
-                <div class="severity-marks" role="img" aria-label="Severity 2 of 4">
-                  <span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span>
-                </div>
-              </div>
-              <p class="book-desc">What happens when the Christian home stops being shelter and becomes evidence? Examines the network of churches, schools, dress codes, authority structures, and ministry pipelines that taught families to perform holiness. Harmful Theological Books, Volume 2. 128 pages.</p>
-              <div class="book-actions">
-                <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H6ZPKPJ3/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
-                <a class="btn btn-ghost" href="/books/the-christian-home-industry">Full Details</a>
-              </div>
+            <article class="shelf-book">
+              <a href="/books/the-christian-home-industry"><img src="/cover-christian-home-industry.jpg" width="1242" height="1999" alt="The Christian Home Industry cover" loading="lazy" /></a>
+              <h2><a href="/books/the-christian-home-industry">The Christian Home Industry</a></h2>
+              <p>What happens when the Christian home stops being shelter and becomes evidence?</p>
             </article>
-
-            <article class="book-card" data-genre="nonfiction">
-              <div class="book-cover-wrap">
-                <a href="/books/when-obedience-becomes-harm" style="display:block;height:100%;"><img src="cover-when-obedience-becomes-harm.jpg" alt="When Obedience Becomes Harm cover" width="932" height="1500" loading="lazy" /></a>
-              </div>
-              <div class="book-card-top">
-                <div>
-                  <div class="book-genre">Theological Criticism</div>
-                  <h2 class="book-title">When Obedience Becomes Harm</h2>
-                </div>
-                <span class="availability-tag">Available</span>
-              </div>
-              <p class="book-desc">An examination of the household theology behind Created to Be His Help Meet and To Train Up a Child. Not a rejection of Scripture. A critique of what happens when Scripture is used to protect authority more carefully than it protects wives and children. Published June 28, 2026.</p>
-              <div class="book-actions">
-                <a class="btn btn-blood" href="https://www.amazon.com/dp/B0H3VNGBCD/?tag=220500b-20" target="_blank" rel="noreferrer">Read $4.99</a>
-                <a class="btn btn-ghost" href="/books/when-obedience-becomes-harm">Full Details</a>
-              </div>
+            <article class="shelf-book">
+              <a href="/books/when-obedience-becomes-harm"><img src="/cover-when-obedience-becomes-harm.jpg" width="932" height="1500" alt="When Obedience Becomes Harm cover" loading="lazy" /></a>
+              <h2><a href="/books/when-obedience-becomes-harm">When Obedience Becomes Harm</a></h2>
+              <p>The book was handed over with a smile.</p>
             </article>
-
-            <article class="book-card" data-genre="nonfiction">
-              <div class="book-cover-wrap">
-                <a href="/books/growing-up-independent-baptist" style="display:block;height:100%;"><img src="cover-growing-up.jpg" alt="Growing Up Independent Baptist cover" width="971" height="1500" loading="lazy" /></a>
-              </div>
-              <div class="book-card-top">
-                <div>
-                  <div class="book-genre">Religious Trauma Memoir</div>
-                  <h2 class="book-title">Growing Up Independent Baptist</h2>
-                </div>
-                <span class="availability-tag availability-tag--special">2nd Edition</span>
-              </div>
-              <div class="severity-row">
-                <span class="severity-label">Severity</span>
-                <div class="severity-marks" role="img" aria-label="Severity 2 of 4">
-                  <span class="mark lit"></span><span class="mark lit"></span><span class="mark"></span><span class="mark"></span>
-                </div>
-              </div>
-              <p class="book-desc">This is the one that is not fiction. The IFB does not announce itself as a cult. It announces itself as the truth, and if you are raised inside it you have no frame of reference for the difference. Jonathan was expelled from Bible college when his sexuality was discovered.</p>
-              <div class="book-actions">
-                <a class="btn btn-blood" href="https://www.amazon.com/Growing-Up-Independent-Baptist-2nd-ebook/dp/B0CM4268ZJ/?&linkCode=ll2&tag=220500b-20&linkId=0e0775a86cd26c5849d7598aebe70369&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noreferrer">Read Now</a>
-                <a class="btn btn-ghost" href="/books/growing-up-independent-baptist">Full Details</a>
-                <a class="btn btn-ghost" href="/#signed" data-tab="signed">Signed Copy</a>
-              </div>
+            <article class="shelf-book">
+              <a href="/books/growing-up-independent-baptist"><img src="/cover-growing-up.jpg" width="971" height="1500" alt="Growing Up Independent Baptist cover" loading="lazy" /></a>
+              <h2><a href="/books/growing-up-independent-baptist">Growing Up Independent Baptist</a></h2>
+              <p>Jonathan was expelled from Bible college when his sexuality was discovered. Silence stopped being an option.</p>
             </article>
-
-          </div>
-        </div>
-
-        <!-- Reading order -->
-        <div class="reading-order">
-          <span class="label">Where to Start</span>
-          <hr class="bleeder" />
-          <h2 class="h-section">Reading Order</h2>
-          <div class="order-steps">
-            <div class="order-step">
-              <span class="order-num">Start</span>
-              <span class="order-text">For <a href="/appalachian-horror">Appalachian body horror</a>, begin with <a href="/books/kept-warm-for-the-mountain"><em>Kept Warm for the Mountain</em></a>. For <a href="/religious-trauma-books">nonfiction religious trauma</a>, begin with <a href="/books/growing-up-independent-baptist"><em>Growing Up Independent Baptist</em></a>. Either tells you who you are dealing with.</span>
-            </div>
-            <div class="order-step">
-              <span class="order-num">Then</span>
-              <span class="order-text"><a href="/books/spur"><em>SPUR</em></a> for Southern Gothic family horror, <a href="/books/angels"><em>Angels</em></a> (out of print) for occult dread, <a href="/books/the-devil-finds-a-home"><em>The Devil Finds a Home</em></a> (out of print) for the debut short story that runs through everything after it.</span>
-            </div>
-            <div class="order-step">
-              <span class="order-num">Last</span>
-              <span class="order-text"><a href="/books/my-baby"><em>My Baby</em></a> (out of print) and <a href="/books/the-big-orange-monster-fucked-up"><em>The Big Orange Monster Fucked Up</em></a> are maximum severity. Do not start here. Read the content warnings on each page first.</span>
-            </div>
           </div>
         </div>
 

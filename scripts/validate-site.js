@@ -161,9 +161,9 @@ for (const book of books) {
 
   const relatedSection = pageHtml.match(/<div class=["']related-grid["']>([\s\S]*?)<\/section>/i)?.[1] || '';
   const relatedSlugs = new Set([...relatedSection.matchAll(/href=["']\/books\/([^"'#?]+)["']/gi)].map((match) => match[1]));
-  const expectedRelated = books.filter((other) => other.slug !== book.slug).map((other) => other.slug);
-  for (const slug of expectedRelated) {
-    if (!relatedSlugs.has(slug)) fail(`${book.page}: related-books grid missing ${slug}`);
+  if (relatedSlugs.size < 3) fail(`${book.page}: related-books grid has fewer than 3 books`);
+  for (const slug of relatedSlugs) {
+    if (!books.some((other) => other.slug === slug)) fail(`${book.page}: related-books grid links unknown book ${slug}`);
   }
   if (relatedSlugs.has(book.slug)) fail(`${book.page}: related-books grid links to itself`);
 }
