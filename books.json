@@ -170,7 +170,7 @@
       "category": "nonfiction",
       "displayOrder": 14,
       "status": "available",
-      "signedCopyAvailable": false,
+      "signedCopyAvailable": true,
       "page": "books/one-more-verse.html",
       "releaseDate": "2026-11-21",
       "visualTheme": { "type": "churchPaperTrauma", "intensity": "low", "accentColor": "#b41e19" }

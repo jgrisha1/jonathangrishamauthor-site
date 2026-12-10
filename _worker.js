@@ -179,7 +179,7 @@ function signedCopyHtml(d) {
     row('Email', '<a href="mailto:' + escapeHtml(d.email) + '">' + escapeHtml(d.email) + '</a>') +
     row('Book', escapeHtml(d.book)) +
     row('Inscription', escapeHtml(d.inscription || 'None')) +
-    row('Address', '<span style="white-space:pre-wrap">' + escapeHtml(d.address) + '</span>') +
+    row('Address', '<span style="white-space:pre-wrap">' + escapeHtml(d.address || 'Not collected yet (availability inquiry)') + '</span>') +
     row('Notes', escapeHtml(d.message || 'None')) +
     row('Submitted', escapeHtml(d.ts)));
 }
@@ -306,7 +306,7 @@ export default {
         const inscription = sanitize(body.inscription);
         const address     = sanitize(body.address);
         const message     = sanitize(body.message);
-        if (!name || !email || !book || !address) return jsonResp({ error: 'Name, email, book, and address are required.' }, 400, origin);
+        if (!name || !email || !book) return jsonResp({ error: 'Name, email, and book are required.' }, 400, origin);
         if (!isValidEmail(email)) return jsonResp({ error: 'Invalid email address.' }, 400, origin);
         await sendEmail(env, {
           subject: 'New signed copy request from jonathangrishamauthor.com',
