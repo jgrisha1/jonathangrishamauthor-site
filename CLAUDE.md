@@ -7,7 +7,8 @@ A static author site for Jonathan Grisham (extreme horror / splatterpunk, East T
 
 ## Stack
 - Hosting: Cloudflare Workers (assets-based). Worker name: jonathangrishamauthor.
-- Deploy: Cloudflare Workers Builds connected to GitHub repo jgrisha1/jonathangrishamauthor. Every push to main auto-runs `npx wrangler deploy`. No local commands required.
+- Deploy: GitHub repo jgrisha1/jonathangrishamauthor-site, branch main. Every push to main runs .github/workflows/deploy.yml (scripts/validate-site.js, then `npx wrangler@4 deploy`). No local commands required.
+- The old private repo jgrisha1/jonathangrishamauthor is retired. Never push to it.
 - Forms: _worker.js routes /api/contact, /api/signed-copy, /api/press. Turnstile + email (SES or Resend).
 - DNS/CDN: Cloudflare. Domain jonathangrishamauthor.com.
 
@@ -21,7 +22,7 @@ A static author site for Jonathan Grisham (extreme horror / splatterpunk, East T
 ## How to make a change
 1. Edit files (root HTML/CSS, /books pages, etc.).
 2. Commit to main on GitHub (web upload or editor is fine).
-3. Workers Builds deploys automatically in a couple minutes.
+3. The GitHub Actions deploy workflow publishes it in a couple minutes. Check the Actions tab if it fails.
 4. Verify on https://jonathangrishamauthor.com.
 
 ## Layout
