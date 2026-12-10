@@ -7,10 +7,12 @@ main = "./_worker.js"
 directory = "./"
 binding = "ASSETS"
 not_found_handling = "404-page"
-# Run the Worker only for page routes. This lets the existing canonical-host
-# redirect execute while images, CSS, fonts, and JavaScript remain asset-first.
+# Run the Worker first for pages and crawler files so the canonical-host
+# redirect executes while images, CSS, fonts, and JavaScript remain asset-first.
 run_worker_first = [
   "/",
+  "/robots.txt",
+  "/sitemap.xml",
   "/api/*",
   "/*.html",
   "/books",
