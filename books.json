@@ -157,7 +157,7 @@
       "category": "fiction",
       "displayOrder": 13,
       "status": "available",
-      "signedCopyAvailable": false,
+      "signedCopyAvailable": true,
       "page": "books/rented-pretty.html",
       "releaseDate": "2026-12-15",
       "visualTheme": { "type": "boneProtrusion", "intensity": "low", "accentColor": "#7a4a8a" }
