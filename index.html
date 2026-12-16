@@ -507,6 +507,7 @@
           <!-- SIGNED COPY FORM -->
           <div id="form-signed-copy" class="form-panel" role="tabpanel" hidden>
             <p class="form-context">Jonathan signs everything personally. Tell him which book you want and any inscription. He will email you back with availability, price, and shipping before asking for an address.</p>
+            <p class="form-context holiday-note" data-until="2026-12-20"><strong>For Christmas delivery, request by December 19.</strong></p>
             <form class="site-form" id="signed-copy-form" method="post" action="/api/signed-copy" novalidate>
               <div class="form-row">
                 <div class="form-group">
@@ -783,6 +784,11 @@
     if (requestedBook && initialHash === 'signed') openSignedCopy(requestedBook);
     document.querySelectorAll('[data-open-form="signed-copy"]').forEach(el => {
       el.addEventListener('click', () => openSignedCopy(null));
+    });
+
+    // Seasonal notes hide themselves after their end date (data-until, local time)
+    document.querySelectorAll('[data-until]').forEach(el => {
+      if (new Date() >= new Date(el.dataset.until + 'T00:00:00')) el.remove();
     });
 
     // ---- FORM SUBMISSION ----
