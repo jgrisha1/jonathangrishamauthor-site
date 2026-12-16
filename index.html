@@ -217,6 +217,7 @@
     }
     .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem 1.8rem; margin-top: 2rem; scroll-margin-top: 80px; }
     .shelf.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .shelf.six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.2rem 1.4rem; }
     .shelf-book img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
     .shelf-book > a:hover img { filter: brightness(1.12); }
     .shelf-book h2, .shelf-book h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.2; margin: 0.9rem 0 0.35rem; color: var(--text); }
@@ -225,7 +226,7 @@
     .shelf-book p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.45; color: #cfc5b8; margin: 0; }
     .shelf-book .shelf-status { color: var(--blood-bright); font-weight: 600; margin-top: 0.4rem; }
     .shelf[hidden], .featured-section[hidden] { display: none; }
-    @media (max-width: 900px) { .shelf, .shelf.five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.1rem; } }
+    @media (max-width: 900px) { .shelf, .shelf.five, .shelf.six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.1rem; } }
   </style>
 </head>
 <body>
@@ -360,7 +361,13 @@
           <!-- Featured in -->
           <div class="featured-section" id="anthologies">
             <h2 class="h-section">Featured In</h2>
-            <div class="shelf five">
+            <div class="shelf six">
+              <article class="shelf-book">
+                <a href="/books/eight-legged-freaks"><img src="/cover-eight-legged-freaks.jpg" width="800" height="1200" alt="Eight-Legged Freaks cover" loading="lazy" /></a>
+                <h3><a href="/books/eight-legged-freaks">Eight-Legged Freaks</a></h3>
+                <p>March 2027.</p>
+                <p class="shelf-status">Pre-order.</p>
+              </article>
               <article class="shelf-book">
                 <a href="/books/undead-appalachia"><img src="/cover-undead-appalachia.jpg" width="800" height="1273" alt="Undead Appalachia cover" loading="lazy" /></a>
                 <h3><a href="/books/undead-appalachia">Undead Appalachia</a></h3>
