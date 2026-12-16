@@ -1,25 +1,33 @@
 User-agent: *
+Disallow: /api/
 Allow: /
 
 User-agent: Googlebot
+Disallow: /api/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /api/
 Allow: /
 
 User-agent: GPTBot
+Disallow: /api/
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /api/
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /api/
 Allow: /
 
 User-agent: BingBot
+Disallow: /api/
 Allow: /
 
 User-agent: DuckDuckBot
+Disallow: /api/
 Allow: /
 
 Sitemap: https://jonathangrishamauthor.com/sitemap.xml
