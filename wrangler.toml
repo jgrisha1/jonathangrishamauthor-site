@@ -71,3 +71,7 @@ run_worker_first = [
 [[kv_namespaces]]
 binding = "SUBSCRIBERS"
 id      = "bec9fd09bf414595ae5731283ddcb2af"
+
+# BRANCH PREVIEWS: Cloudflare runs `npx wrangler preview` on every pull request and needs this block.
+# Left empty on purpose, so previews never touch the live SUBSCRIBERS list. The Worker handles its absence.
+[previews]
