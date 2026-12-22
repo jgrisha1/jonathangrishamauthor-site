@@ -68,3 +68,8 @@ h1 { font: 400 var(--size, clamp(3rem, 6.4vw, 5.4rem))/1.02 var(--display), seri
   .top nav { gap: 18px; }
   .edge { height: 90px; }
 }
+
+/* Phones: the menu always gets its own line, so it can't jump when the web font loads. */
+@media (max-width: 480px) {
+  .top nav { flex-basis: 100%; }
+}

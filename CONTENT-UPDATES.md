@@ -14,6 +14,7 @@ Edit index.html. Preserve voice and the dark theme. Keep the bio language exactl
 
 ## Image rules (performance)
 - Covers: <= 800px wide, optimized JPEG/PNG, under ~250 KB.
+- After adding or replacing a cover, run `python scripts/make-web-images.py`, then copy the srcset and sizes from a neighboring cover.
 - Add width and height attributes and loading="lazy" to off-screen images.
 - Big media goes to R2 (see R2-ASSETS.md), not the repo.
 

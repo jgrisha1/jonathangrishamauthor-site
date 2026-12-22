@@ -135,6 +135,13 @@ for (const fullPath of htmlFiles) {
   parseJsonLd(file, html);
   validateForms(file, html);
 
+  for (const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
+    for (const candidate of match[1].split(',')) {
+      const url = candidate.trim().split(/\s+/)[0];
+      if (!localTargetExists(file, url)) fail(`${file}: missing srcset image ${url} (run scripts/make-web-images.py)`);
+    }
+  }
+
   const attributePattern = /\b(?:href|src)=["']([^"']+)["']/gi;
   for (const match of html.matchAll(attributePattern)) {
     if (!localTargetExists(file, match[1])) fail(`${file}: missing local target ${match[1]}`);
