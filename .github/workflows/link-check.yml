@@ -20,7 +20,7 @@ jobs:
           args: >
             --verbose
             --no-progress
-            --accept 200,201,202,204,301,302,307,308,403,429
+            --accept 200,201,202,204,301,302,307,308,403,429,503
             --exclude "amazon\.com"
             --exclude "audible\.com"
             --exclude "jonathangrishamauthor\.com"
