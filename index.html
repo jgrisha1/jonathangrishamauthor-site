@@ -182,7 +182,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css" />
   <script src="/form-security.js" defer></script>
 
@@ -335,7 +334,7 @@
               <p>Wes Rusk came home because his family said Eli was getting worse again.</p>
             </article>
             <article class="shelf-book">
-              <a href="/books/kept-warm-for-the-mountain"><img src="/cover-kept-warm.png" srcset="/web-images/cover-kept-warm-311.webp 311w" sizes="(max-width: 900px) 46vw, 270px" width="311" height="500" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
+              <a href="/books/kept-warm-for-the-mountain"><img src="/cover-kept-warm.jpg" srcset="/web-images/cover-kept-warm-360.webp 360w, /web-images/cover-kept-warm-640.webp 640w, /web-images/cover-kept-warm-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1288" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
               <h3><a href="/books/kept-warm-for-the-mountain">Kept Warm for the Mountain</a></h3>
               <p>A house can be broken. A house can be hungry.</p>
             </article>
@@ -611,7 +610,7 @@
             <a href="https://www.facebook.com/jonathangrishamauthor" target="_blank" rel="noreferrer" style="text-decoration:none;">
               <div style="display:flex;align-items:center;gap:1.4rem;border:1px solid rgba(255,255,255,0.08);border-left:3px solid var(--blood);background:rgba(255,255,255,0.03);padding:1.4rem 1.6rem;border-radius:3px;max-width:540px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
                 <img src="images/jonathan-grisham.jpg" srcset="/web-images/jonathan-grisham-128.webp 128w, /web-images/jonathan-grisham-360.webp 360w, /web-images/jonathan-grisham-800.webp 800w" sizes="64px" alt="Jonathan Grisham" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--blood);" loading="lazy" />
-                <div>
+                <div style="min-width:0;overflow-wrap:anywhere;">
                   <div style="font-family:'Special Elite',monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blood);margin-bottom:.3rem;">Facebook Page</div>
                   <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#e8ddd0;margin-bottom:.2rem;">Jonathan Grisham Author</div>
                   <div style="font-family:'Special Elite',monospace;font-size:.6rem;letter-spacing:.08em;color:rgba(255,255,255,0.38);">facebook.com/jonathangrishamauthor</div>
@@ -635,6 +634,7 @@
         <p class="broadcast-desc">New releases, deleted scenes, and the research behind the books. Straight to your inbox, before it surfaces anywhere else.</p>
         <span class="broadcast-incentive">First access to new releases, deleted scenes, and behind-the-scenes notes</span>
         <form id="newsletter-form" method="post" action="/api/newsletter" novalidate>
+          <label for="nl-email" class="nl-label">Email address</label>
           <div class="broadcast-form">
             <input type="email" id="nl-email" name="email" placeholder="Your email address" autocomplete="email" maxlength="254" required />
             <button type="submit" class="newsletter-btn">Subscribe</button>
@@ -716,7 +716,8 @@
       if (!initial) history.replaceState(null, '', '#' + (hash || tabId));
     }
 
-    document.querySelectorAll('a[data-tab]').forEach(link => {
+    // Books and About are real pages; only #links switch tabs here
+    document.querySelectorAll('a[data-tab][href^="#"]').forEach(link => {
       link.addEventListener('click', function(e) {
         const tabId = this.getAttribute('data-tab');
         if (tabId) { e.preventDefault(); activateTab(tabId, false, this.hash.slice(1)); }

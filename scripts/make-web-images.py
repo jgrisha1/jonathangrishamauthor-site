@@ -25,7 +25,7 @@ def convert(source, out_dir, widths):
 
 
 for cover in sorted(ROOT.glob("cover-*.*")):
-    if cover.name != "cover-growing-up-ifb-2nd.jpg":  # not used on the site
+    if cover.name not in ("cover-growing-up-ifb-2nd.jpg", "cover-kept-warm.png"):  # not used on the site
         convert(cover, ROOT / "web-images", WIDTHS)
 convert(ROOT / "images/jonathan-grisham.jpg", ROOT / "web-images", (128, 360, 800))
 for sticker in sorted((ROOT / "merch").glob("sticker-*.png")):
