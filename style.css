@@ -1055,6 +1055,7 @@ input::placeholder, textarea::placeholder { color: var(--ash); }
   display: block;
 }
 
+.nl-label { display: block; margin-bottom: 0.5rem; font-size: 1rem; color: var(--text); }
 .broadcast-form {
   display: flex;
   gap: 0.6rem;

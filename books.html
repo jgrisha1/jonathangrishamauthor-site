@@ -120,7 +120,7 @@
                 "url": "https://jonathangrishamauthor.com/books/kept-warm-for-the-mountain",
                 "genre": "Appalachian Body Horror",
                 "bookFormat": "https://schema.org/EBook",
-                "image": "https://jonathangrishamauthor.com/cover-kept-warm.png"
+                "image": "https://jonathangrishamauthor.com/cover-kept-warm.jpg"
               }
             },
             {
@@ -315,63 +315,64 @@
 
         <!-- Filter -->
         <div class="filter-bar" role="group" aria-label="Filter by genre">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="fiction">Fiction</button>
-          <button class="filter-btn" data-filter="anthologies">Anthologies</button>
-          <button class="filter-btn" data-filter="nonfiction">Nonfiction</button>
+          <button class="filter-btn active" aria-pressed="true" data-filter="all">All</button>
+          <button class="filter-btn" aria-pressed="false" data-filter="fiction">Fiction</button>
+          <button class="filter-btn" aria-pressed="false" data-filter="anthologies">Anthologies</button>
+          <button class="filter-btn" aria-pressed="false" data-filter="nonfiction">Nonfiction</button>
         </div>
 
+        <h2 class="sr-only" id="fiction-heading">Fiction</h2>
         <div class="shelf" id="fiction">
           <article class="shelf-book">
             <a href="/books/rented-pretty"><img src="/cover-rented-pretty.jpg" srcset="/web-images/cover-rented-pretty-360.webp 360w, /web-images/cover-rented-pretty-640.webp 640w, /web-images/cover-rented-pretty-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1288" alt="Rented Pretty cover" fetchpriority="high" /></a>
-            <h2><a href="/books/rented-pretty">Rented Pretty</a></h2>
+            <h3><a href="/books/rented-pretty">Rented Pretty</a></h3>
             <p>Cal answered a newspaper ad for fence work. The extra forty dollars was for letting the old man watch him shower.</p>
           </article>
           <article class="shelf-book">
             <a href="/books/bear-with-me"><img src="/cover-bear-with-me.jpg" srcset="/web-images/cover-bear-with-me-360.webp 360w, /web-images/cover-bear-with-me-640.webp 640w, /web-images/cover-bear-with-me-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1194" alt="Bear With Me cover" /></a>
-            <h2><a href="/books/bear-with-me">Bear With Me</a></h2>
+            <h3><a href="/books/bear-with-me">Bear With Me</a></h3>
             <p>Wonderworld was built for children. Then the teddy bears started killing people.</p>
           </article>
           <article class="shelf-book">
             <a href="/books/dead-kids-dont-get-care-packages"><img src="/cover-dead-kids.jpg" srcset="/web-images/cover-dead-kids-360.webp 360w, /web-images/cover-dead-kids-640.webp 640w, /web-images/cover-dead-kids-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1201" alt="Dead Kids Don&rsquo;t Get Care Packages cover" loading="lazy" /></a>
-            <h2><a href="/books/dead-kids-dont-get-care-packages">Dead Kids Don&rsquo;t Get Care Packages</a></h2>
+            <h3><a href="/books/dead-kids-dont-get-care-packages">Dead Kids Don&rsquo;t Get Care Packages</a></h3>
             <p>Brandi Loomis has never been to Camp Ashknife. There’s a package for her under the bottom bunk.</p>
           </article>
           <article class="shelf-book">
             <a href="/books/wardens-of-the-hollow"><img src="/cover-wardens-of-the-hollow.jpg" srcset="/web-images/cover-wardens-of-the-hollow-360.webp 360w, /web-images/cover-wardens-of-the-hollow-625.webp 625w" sizes="(max-width: 900px) 46vw, 270px" width="625" height="1000" alt="Wardens of the Hollow cover" loading="lazy" /></a>
-            <h2><a href="/books/wardens-of-the-hollow">Wardens of the Hollow</a></h2>
+            <h3><a href="/books/wardens-of-the-hollow">Wardens of the Hollow</a></h3>
             <p>Strip. Scrub. Use lye soap. Do it before it sets.</p>
           </article>
           <article class="shelf-book">
             <a href="/books/the-big-orange-monster-fucked-up"><img src="/cover-big-orange-monster.jpg" srcset="/web-images/cover-big-orange-monster-360.webp 360w, /web-images/cover-big-orange-monster-640.webp 640w, /web-images/cover-big-orange-monster-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1234" alt="The Big Orange Monster Fucked Up cover" loading="lazy" /></a>
-            <h2><a href="/books/the-big-orange-monster-fucked-up">The Big Orange Monster Fucked Up</a></h2>
+            <h3><a href="/books/the-big-orange-monster-fucked-up">The Big Orange Monster Fucked Up</a></h3>
             <p>The screens start sweating first.</p>
           </article>
           <article class="shelf-book">
             <a href="/books/spur"><img src="/cover-spur.jpg" srcset="/web-images/cover-spur-360.webp 360w, /web-images/cover-spur-640.webp 640w, /web-images/cover-spur-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1236" alt="SPUR cover" loading="lazy" /></a>
-            <h2><a href="/books/spur">SPUR</a></h2>
+            <h3><a href="/books/spur">SPUR</a></h3>
             <p>Wes Rusk came home because his family said Eli was getting worse again.</p>
           </article>
           <article class="shelf-book">
-            <a href="/books/kept-warm-for-the-mountain"><img src="/cover-kept-warm.png" srcset="/web-images/cover-kept-warm-311.webp 311w" sizes="(max-width: 900px) 46vw, 270px" width="311" height="500" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
-            <h2><a href="/books/kept-warm-for-the-mountain">Kept Warm for the Mountain</a></h2>
+            <a href="/books/kept-warm-for-the-mountain"><img src="/cover-kept-warm.jpg" srcset="/web-images/cover-kept-warm-360.webp 360w, /web-images/cover-kept-warm-640.webp 640w, /web-images/cover-kept-warm-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1288" alt="Kept Warm for the Mountain cover" loading="lazy" /></a>
+            <h3><a href="/books/kept-warm-for-the-mountain">Kept Warm for the Mountain</a></h3>
             <p>The storm takes the porch roof off. Hollis is more worried about a little glass bottle under the front door.</p>
           </article>
           <article class="shelf-book">
             <a href="/books/my-baby"><img src="/cover-my-baby.jpg" srcset="/web-images/cover-my-baby-360.webp 360w, /web-images/cover-my-baby-640.webp 640w, /web-images/cover-my-baby-700.webp 700w" sizes="(max-width: 900px) 46vw, 270px" width="700" height="1117" alt="My Baby cover" loading="lazy" /></a>
-            <h2><a href="/books/my-baby">My Baby</a></h2>
+            <h3><a href="/books/my-baby">My Baby</a></h3>
             <p>Every fertility clinic has turned Abigail down. Farrow Creek Labs will take her.</p>
             <p class="shelf-status">Out of print</p>
           </article>
           <article class="shelf-book">
             <a href="/books/the-devil-finds-a-home"><img src="/cover-devil.jpg" srcset="/web-images/cover-devil-360.webp 360w, /web-images/cover-devil-640.webp 640w, /web-images/cover-devil-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1273" alt="The Devil Finds a Home cover" loading="lazy" /></a>
-            <h2><a href="/books/the-devil-finds-a-home">The Devil Finds a Home</a></h2>
+            <h3><a href="/books/the-devil-finds-a-home">The Devil Finds a Home</a></h3>
             <p>Thomas keeps the house the way his grandfather taught him.</p>
             <p class="shelf-status">Out of print</p>
           </article>
           <article class="shelf-book">
             <a href="/books/angels"><img src="/cover-angels.jpg" srcset="/web-images/cover-angels-360.webp 360w, /web-images/cover-angels-640.webp 640w, /web-images/cover-angels-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1277" alt="Angels cover" loading="lazy" /></a>
-            <h2><a href="/books/angels">Angels</a></h2>
+            <h3><a href="/books/angels">Angels</a></h3>
             <p>A desperate man will stop at nothing to speak with an angel.</p>
             <p class="shelf-status">Out of print</p>
           </article>
@@ -420,22 +421,22 @@
           <div class="shelf">
             <article class="shelf-book">
               <a href="/books/one-more-verse"><img src="/cover-one-more-verse.jpg" srcset="/web-images/cover-one-more-verse-360.webp 360w, /web-images/cover-one-more-verse-640.webp 640w, /web-images/cover-one-more-verse-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="800" height="1200" alt="One More Verse cover" loading="lazy" /></a>
-              <h2><a href="/books/one-more-verse">One More Verse</a></h2>
+              <h3><a href="/books/one-more-verse">One More Verse</a></h3>
               <p>&ldquo;Just as I Am,&rdquo; verse after verse.</p>
             </article>
             <article class="shelf-book">
               <a href="/books/the-christian-home-industry"><img src="/cover-christian-home-industry.jpg" srcset="/web-images/cover-christian-home-industry-360.webp 360w, /web-images/cover-christian-home-industry-640.webp 640w, /web-images/cover-christian-home-industry-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="1242" height="1999" alt="The Christian Home Industry cover" loading="lazy" /></a>
-              <h2><a href="/books/the-christian-home-industry">The Christian Home Industry</a></h2>
+              <h3><a href="/books/the-christian-home-industry">The Christian Home Industry</a></h3>
               <p>The school handbook tells a girl how long her skirt has to be. Does it tell her who to call if she’s afraid to go home?</p>
             </article>
             <article class="shelf-book">
               <a href="/books/when-obedience-becomes-harm"><img src="/cover-when-obedience-becomes-harm.jpg" srcset="/web-images/cover-when-obedience-becomes-harm-360.webp 360w, /web-images/cover-when-obedience-becomes-harm-640.webp 640w, /web-images/cover-when-obedience-becomes-harm-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="932" height="1500" alt="When Obedience Becomes Harm cover" loading="lazy" /></a>
-              <h2><a href="/books/when-obedience-becomes-harm">When Obedience Becomes Harm</a></h2>
+              <h3><a href="/books/when-obedience-becomes-harm">When Obedience Becomes Harm</a></h3>
               <p>Grisham takes up the marriage and parenting advice in <em>Created to Be His Help Meet</em> and <em>To Train Up a Child</em>.</p>
             </article>
             <article class="shelf-book">
               <a href="/books/growing-up-independent-baptist"><img src="/cover-growing-up.jpg" srcset="/web-images/cover-growing-up-360.webp 360w, /web-images/cover-growing-up-640.webp 640w, /web-images/cover-growing-up-800.webp 800w" sizes="(max-width: 900px) 46vw, 270px" width="971" height="1500" alt="Growing Up Independent Baptist cover" loading="lazy" /></a>
-              <h2><a href="/books/growing-up-independent-baptist">Growing Up Independent Baptist</a></h2>
+              <h3><a href="/books/growing-up-independent-baptist">Growing Up Independent Baptist</a></h3>
               <p>Jonathan Grisham writes about growing up queer in the Independent Fundamental Baptist movement.</p>
             </article>
           </div>
@@ -479,12 +480,15 @@
     const shelves = ['fiction', 'anthologies', 'nonfiction'].map(id => document.getElementById(id));
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        filterBtns.forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
         const f = btn.dataset.filter;
         shelves.forEach(shelf => {
           shelf.hidden = f !== 'all' && shelf.id !== f;
         });
+        document.getElementById('fiction-heading').hidden = shelves[0].hidden;
       });
     });
   </script>
