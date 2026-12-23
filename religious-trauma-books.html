@@ -145,6 +145,20 @@
     .who { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 3.4rem; align-items: start; margin-top: 2rem; }
     .who img { width: 100%; height: auto; display: block; }
     .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+    .reading-list { margin-top: 4rem; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.6; color: var(--text); }
+    .reading-list h2 { font-size: 2rem; font-weight: 600; line-height: 1.2; margin: 0 0 .75rem; }
+    .reading-list h3 { font-size: 1.6rem; font-weight: 600; line-height: 1.25; margin: 3rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+    .reading-list h2, .reading-list h3 { scroll-margin-top: 6rem; }
+    .reading-list .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3.4rem; margin-top: 1.5rem; }
+    .reading-list h4 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 .4rem; }
+    .reading-list h4 span { display: block; font-size: .84em; font-weight: 500; color: #cfc5b8; }
+    .reading-list p { margin: 0 0 .4rem; }
+    .reading-list .affiliate-note { font-size: 1.05rem; }
+    .reading-list a { color: var(--blood-bright); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+    @media (max-width: 760px) { .reading-list .picks { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 580px) { .reading-list h2, .reading-list h3, .reading-list a { scroll-margin-top: 8.25rem; } }
+    .reading-list .picks h3 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 .4rem; padding: 0; border: 0; }
+    .reading-list .picks h3 span { display: block; font-size: .84em; font-weight: 500; color: #cfc5b8; }
     @media (max-width: 900px) { .shelf, .shelf.five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.1rem; } .shelf.seven { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 760px) { .who { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } .who img { max-width: 320px; } }
   </style>
@@ -195,6 +209,24 @@
             <p>The altar call</p>
           </article>
         </div>
+
+        <section class="reading-list" aria-labelledby="other-writers">
+          <h2 id="other-writers">Books by other writers</h2>
+          <p>I think both of these are wonderful.</p>
+          <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+          <div class="picks">
+            <article>
+              <h3><cite>I Fired God</cite> <span>by Jocelyn R. Zichterman. Leaving the IFB.</span></h3>
+              <p>Jocelyn Zichterman was born into the Independent Fundamental Baptist church, married into it, and got out with her family. She writes about what she saw from the inside. Includes accounts of child abuse.</p>
+              <p><a aria-label="Open Road Media listing for I Fired God" href="https://openroadmedia.com/ebook/i-fired-god/9781250026330">Open Road Media</a></p>
+            </article>
+            <article>
+              <h3><cite>When Religion Hurts You</cite> <span>by Laura E. Anderson. Religious trauma beyond the IFB.</span></h3>
+              <p>Laura E. Anderson is a trauma therapist who grew up in a high-control religion. She writes about what religious trauma is and how a person’s body holds on to it.</p>
+              <p><a rel="sponsored" aria-label="Amazon listing for When Religion Hurts You (paid link)" href="https://www.amazon.com/dp/1587435888/ref=nosim?tag=220500b-20">Amazon</a> (paid link)</p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
   </main>
